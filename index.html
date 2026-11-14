@@ -3,246 +3,1017 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TBOYTECH - Hệ thống PC Gaming & Gear High-End">
-    <title>TBOYTECH | Nguyễn Đức Thuận</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="TBOYTECH - Hệ thống bán lẻ PC High-End, Laptop Gaming, Màn hình OLED & Phụ kiện công nghệ hàng đầu Việt Nam. Cam kết chính hãng 100%, bảo hành tận nơi.">
+    <meta name="keywords" content="TBOYTECH, PC Gaming, Laptop Gaming, Bàn phím cơ, Chuột gaming, RTX 4090, OLED 240Hz, Phụ kiện công nghệ">
+    <meta name="author" content="TboyStudio">
+    <title>TBOYTECH | Hệ Thống PC Gaming & High-End Tech Store</title>
 
-    <!-- Đã thêm: Favicon hiển thị trên tab trình duyệt -->
-    <link rel="icon" href="https://img.icons8.com/color/48/000000/processor.png" type="image/x-icon">
+    <!-- Favicon -->
+    <link rel="icon" href="https://img.icons8.com/fluency/48/processor.png" type="image/x-icon">
 
-    <!-- Đã thêm: Meta Open Graph giúp link hiển thị đẹp khi share Zalo/Facebook -->
-    <meta property="og:title" content="TBOYTECH | Nguyễn Đức Thuận">
-    <meta property="og:description" content="Hệ thống bán lẻ PC High-End và đồ chơi công nghệ hàng đầu Việt Nam. Cam kết chính hãng - Bảo hành tận nơi.">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?q=80&w=600">
+    <!-- Meta Open Graph -->
+    <meta property="og:title" content="TBOYTECH | Hệ Thống PC Gaming & High-End Tech Store">
+    <meta property="og:description" content="Khám phá siêu phẩm PC High-End, Gaming Gear & Đồ chơi công nghệ đỉnh cao. Cam kết chính hãng - Hỗ trợ trả góp 0% - Giao hỏa tốc 2h.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=1200">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://tboystore.pages.dev/">
 
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fonts: Plus Jakarta Sans & Outfit (Siêu phẩm font công nghệ hiện đại) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Main Style -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body id="body">
 
-    <div class="bg-grid"></div>
-    <div class="bg-scanlines"></div>
-    <ul class="tech-particles">
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-    </ul>
+    <!-- Top Announcement Bar -->
+    <div class="top-announcement">
+        <div class="container announcement-inner">
+            <div class="announcement-text">
+                <span class="badge-fire"><i class="fas fa-bolt"></i> HOT DEAL</span>
+                <span>Siêu hội công nghệ 2026: Miễn phí vận chuyển toàn quốc cho đơn từ <b>2.000.000₫</b></span>
+            </div>
+            <div class="announcement-actions">
+                <a href="tel:0984215380"><i class="fas fa-headset"></i> Hotline: 0984 215 380</a>
+                <span class="divider-dot">•</span>
+                <a href="#tracking-section" onclick="window.openOrderTracking()"><i class="fas fa-truck-fast"></i> Tra cứu đơn hàng</a>
+                <span class="divider-dot">•</span>
+                <button class="btn-admin-pill" onclick="window.openAdminAuthModal()"><i class="fas fa-lock"></i> Quản trị</button>
+            </div>
+        </div>
+    </div>
 
-    <header>
+    <!-- Main Header -->
+    <header id="main-header" class="site-header">
         <div class="container navbar">
-            <div class="menu-btn" onclick="window.toggleMenu()"><i class="fas fa-bars"></i></div>
+            <!-- Mobile Menu Toggle -->
+            <button class="icon-btn mobile-menu-btn" onclick="window.toggleMenu()" aria-label="Menu">
+                <i class="fas fa-bars-staggered"></i>
+            </button>
 
-            <a href="#" class="logo text-shine" onclick="window.navToSection('home', event)">TBOY<span>TECH</span>.</a>
+            <!-- Brand Logo -->
+            <a href="#" class="brand-logo" onclick="window.navToHome(event)">
+                <div class="logo-symbol">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-name">TBOY<span>TECH</span></span>
+                    <span class="brand-tag">HIGH-END GEAR & PC</span>
+                </div>
+            </a>
 
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="Tìm kiếm..." onkeyup="window.handleSearch('searchInput')">
-                <i class="fas fa-search"></i>
+            <!-- Smart Search Bar -->
+            <div class="smart-search-wrapper">
+                <div class="search-input-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Tìm PC Gaming, RTX 4090, Bàn phím cơ, Màn hình OLED..." autocomplete="off" oninput="window.handleSearchInput(this.value)">
+                    <button class="clear-search-btn" id="clearSearchBtn" onclick="window.clearSearch()" style="display: none;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <!-- Instant Search Dropdown Results -->
+                <div class="instant-search-dropdown" id="searchDropdown"></div>
             </div>
 
-            <nav class="nav-links" id="navLinks">
-                <i class="fas fa-times menu-close-btn" onclick="window.toggleMenu()"></i>
-                <a href="#home" onclick="window.navToSection('home', event)">Trang chủ</a>
-
-                <div class="nav-dropdown">
-                    <a href="javascript:void(0);" class="dropdown-toggle">
-                        Sản phẩm <i class="fas fa-chevron-down" style="font-size: 0.75rem; margin-left: 5px;"></i>
-                    </a>
-                    <div class="nav-dropdown-content" id="dynamicNavLinks">
-                        <!-- Danh mục từ Firebase sẽ tự động nhảy vào đây -->
-                    </div>
-                </div>
-            </nav>
-
-            <div class="header-icons">
-                <div class="search-btn-mobile" onclick="window.toggleMobileSearch()">
+            <!-- Header Quick Actions -->
+            <div class="header-actions">
+                <!-- Search on Mobile -->
+                <button class="icon-btn mobile-search-btn" onclick="window.toggleMobileSearchModal()" aria-label="Tìm kiếm">
                     <i class="fas fa-search"></i>
-                </div>
+                </button>
 
-                <div class="cart-btn" onclick="window.toggleCart()">
-                    <i class="fas fa-shopping-bag"></i>
-                    <span class="cart-badge" id="cartCount">0</span>
-                </div>
+                <!-- Hotline Quick -->
+                <a href="tel:0984215380" class="action-item hotline-item hide-mobile">
+                    <div class="action-icon"><i class="fas fa-phone-volume"></i></div>
+                    <div class="action-info">
+                        <span class="info-label">Tư vấn 24/7</span>
+                        <span class="info-val">0984 215 380</span>
+                    </div>
+                </a>
+
+                <!-- Wishlist Button -->
+                <button class="action-btn wishlist-btn" onclick="window.openWishlistDrawer()" title="Danh sách yêu thích">
+                    <div class="action-icon-badge">
+                        <i class="far fa-heart"></i>
+                        <span class="badge-count" id="wishlistCount">0</span>
+                    </div>
+                    <span class="btn-label hide-mobile">Yêu thích</span>
+                </button>
+
+                <!-- Cart Button -->
+                <button class="action-btn cart-btn-pill" onclick="window.toggleCart()" title="Giỏ hàng">
+                    <div class="action-icon-badge">
+                        <i class="fas fa-bag-shopping"></i>
+                        <span class="badge-count" id="cartCount">0</span>
+                    </div>
+                    <div class="cart-btn-info hide-mobile">
+                        <span class="cart-btn-label">Giỏ hàng</span>
+                        <span class="cart-btn-price" id="headerCartTotal">0₫</span>
+                    </div>
+                </button>
             </div>
         </div>
 
-        <div class="mobile-search-dropdown" id="mobileSearchDropdown">
-            <div class="container mobile-search-container">
-                <input type="text" id="searchMobile" placeholder="Nhập tên sản phẩm..." onkeyup="window.handleSearch('searchMobile')">
-                <i class="fas fa-times close-search" onclick="window.toggleMobileSearch()"></i>
+        <!-- Category Mega Nav Bar -->
+        <nav class="category-nav-bar" id="categoryNavBar">
+            <div class="container nav-bar-inner">
+                <button class="all-cats-btn" onclick="window.toggleAllCategoriesDropdown()">
+                    <i class="fas fa-layer-group"></i>
+                    <span>TẤT CẢ DANH MỤC</span>
+                    <i class="fas fa-chevron-down ml-auto"></i>
+                </button>
+                <div class="category-pills-scroll" id="categoryPills">
+                    <!-- Dynamic Category Pills from DB -->
+                </div>
             </div>
-        </div>
+        </nav>
     </header>
 
-    <div id="main-content">
-        <section class="hero" id="home">
-            <div class="container hero-container reveal">
-                <div class="hero-text">
-                    <h1 class="text-shine">CÔNG NGHỆ <br> <span>TƯƠNG LAI</span></h1>
-                    <p>Hệ thống bán lẻ PC High-End và đồ chơi công nghệ hàng đầu Việt Nam. Cam kết chính hãng - Bảo hành tận nơi.</p>
-                    <button class="btn-glow" onclick="document.querySelector('#dynamic-sections').scrollIntoView()">Khám Phá Ngay</button>
+    <!-- Mobile Drawer Nav -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+        <div class="drawer-header">
+            <div class="brand-logo">
+                <div class="logo-symbol"><i class="fas fa-microchip"></i></div>
+                <span class="brand-name">TBOY<span>TECH</span></span>
+            </div>
+            <button class="close-drawer-btn" onclick="window.toggleMenu()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="drawer-content">
+            <div class="drawer-section">
+                <div class="drawer-label">DANH MỤC SẢN PHẨM</div>
+                <div class="mobile-categories-list" id="mobileCategoriesList"></div>
+            </div>
+            <div class="drawer-section">
+                <div class="drawer-label">HỖ TRỢ & LIÊN HỆ</div>
+                <a href="tel:0984215380" class="drawer-link"><i class="fas fa-phone-alt"></i> Hotline: 0984 215 380</a>
+                <a href="https://zalo.me/0984215380" target="_blank" class="drawer-link"><i class="fas fa-comment-dots"></i> Chat Zalo trực tiếp</a>
+                <a href="#tracking-section" onclick="window.openOrderTracking(); window.toggleMenu();" class="drawer-link"><i class="fas fa-truck"></i> Tra cứu đơn hàng</a>
+                <button class="drawer-link btn-admin-trigger" onclick="window.openAdminAuthModal(); window.toggleMenu();"><i class="fas fa-shield-halved"></i> Quản trị cửa hàng</button>
+            </div>
+        </div>
+    </div>
+    <div class="drawer-backdrop" id="drawerBackdrop" onclick="window.toggleMenu()"></div>
+
+    <!-- MAIN APP CONTENT -->
+    <main id="main-content">
+
+        <!-- HERO SECTION: BENTO SHOWCASE & SLIDER -->
+        <section class="hero-showcase">
+            <div class="container hero-grid">
+                <!-- Main Big Hero Banner -->
+                <div class="hero-main-card">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <div class="hero-badge">
+                            <span class="pulse-dot"></span>
+                            FLAGSHIP GAMING ECOSYSTEM 2026
+                        </div>
+                        <h1 class="hero-title">SIÊU PHẨM PC <br><span class="gradient-text">HIỆU NĂNG TỐI THƯỢNG</span></h1>
+                        <p class="hero-desc">Trang bị vi xử lý Intel Gen 14th & Đồ họa RTX 4090 mạnh nhất thế giới. Trải nghiệm Gaming 4K mượt mà, render đồ họa đỉnh cao với tản nhiệt nước vô cực.</p>
+                        
+                        <div class="hero-features-list">
+                            <div class="hf-item"><i class="fas fa-check-circle"></i> 100% Chính hãng</div>
+                            <div class="hf-item"><i class="fas fa-shield-alt"></i> Bảo hành 36T tận nơi</div>
+                            <div class="hf-item"><i class="fas fa-bolt"></i> Giao hỏa tốc 2h</div>
+                        </div>
+
+                        <div class="hero-actions">
+                            <button class="btn-primary-glow" onclick="window.scrollToSection('pc-gaming')">
+                                <span>Khám Phá Siêu PC</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button class="btn-secondary-glass" onclick="window.scrollToSection('flash-sale')">
+                                <i class="fas fa-fire text-amber"></i>
+                                <span>Xem Flash Sale</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <img src="assets/images/banners/hero-pc.jpg" alt="PC Gaming High End TBOYTECH" class="hero-img">
+                        <div class="hero-floating-stat stat-1">
+                            <div class="stat-icon"><i class="fas fa-microchip"></i></div>
+                            <div class="stat-text">
+                                <span class="stat-num">RTX 4090 24GB</span>
+                                <span class="stat-sub">Sẵn hàng tại kho</span>
+                            </div>
+                        </div>
+                        <div class="hero-floating-stat stat-2">
+                            <div class="stat-icon"><i class="fas fa-star"></i></div>
+                            <div class="stat-text">
+                                <span class="stat-num">4.9 / 5.0</span>
+                                <span class="stat-sub">Đánh giá chuẩn VIP</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="hero-img">
-                    <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?q=80&w=600" alt="PC Gaming">
+
+                <!-- Side Promo Cards -->
+                <div class="hero-side-cards">
+                    <div class="side-card side-card-1" onclick="window.scrollToSection('laptop-gaming')">
+                        <div class="side-card-content">
+                            <span class="sub-badge">LAPTOP FLAGSHIP</span>
+                            <h3>ROG Strix & MSI Titan</h3>
+                            <p>Hiệu năng hủy diệt - Màn Mini LED 240Hz</p>
+                            <span class="view-link">Xem chi tiết <i class="fas fa-chevron-right"></i></span>
+                        </div>
+                        <div class="side-card-thumb">
+                            <img src="assets/images/products/4001.jpg" alt="Laptop Gaming" loading="lazy">
+                        </div>
+                    </div>
+
+                    <div class="side-card side-card-2" onclick="window.scrollToSection('ban-phim-co')">
+                        <div class="side-card-content">
+                            <span class="sub-badge">PRO ESPORT GEAR</span>
+                            <h3>Wooting 60HE+ & Azoth</h3>
+                            <p>Switch từ tính Rapid Trigger bất bại</p>
+                            <span class="view-link">Xem chi tiết <i class="fas fa-chevron-right"></i></span>
+                        </div>
+                        <div class="side-card-thumb">
+                            <img src="assets/images/products/1001.jpg" alt="Bàn phím cơ" loading="lazy">
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <div id="dynamic-sections">
-            <p id="loading-msg" style="text-align:center; width:100%; color:#00e1ff; padding: 50px 0;">Đang đồng bộ dữ liệu hệ thống TBOYTECH...</p>
-        </div>
-
-        <footer>
+        <!-- VALUE COMMITMENT BAR (4 Trụ cột cam kết của cửa hàng lớn) -->
+        <section class="commitment-section">
             <div class="container">
-                <div class="footer-grid reveal">
-                    <div class="footer-col">
-                        <h2 class="logo text-shine">TBOY<span>TECH</span>.</h2>
-                        <p>Tiên phong mang đến những sản phẩm công nghệ chất lượng cao.</p>
-                        <div class="socials">
-                            <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
-                            <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
-                            <a href="https://www.tiktok.com/vi-VN/"><i class="fab fa-tiktok"></i></a>
+                <div class="commitment-grid">
+                    <div class="commit-item">
+                        <div class="commit-icon"><i class="fas fa-certificate"></i></div>
+                        <div class="commit-info">
+                            <h4>100% CHÍNH HÃNG</h4>
+                            <p>Đầy đủ VAT, CO/CQ, phân phối chính ngạch</p>
                         </div>
                     </div>
-                    <div class="footer-col">
-                        <h4>Liên hệ</h4>
-                        <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Hà Nội</span></div>
-                        <div class="contact-item"><i class="fas fa-phone-alt"></i><span>0984215380 (24/7)</span></div>
-                        <div class="contact-item"><i class="fas fa-envelope"></i><span>ducthuanth.2008@gmail.com</span></div>
+                    <div class="commit-item">
+                        <div class="commit-icon"><i class="fas fa-rotate"></i></div>
+                        <div class="commit-info">
+                            <h4>1 ĐỔI 1 TRONG 30 NGÀY</h4>
+                            <p>Lỗi nhà sản xuất là đổi ngay máy mới</p>
+                        </div>
                     </div>
-                    <div class="footer-col footer-links">
-                        <h4>Về TBOYTECH</h4>
-                        <ul>
-                            <li><a href="#">Giới thiệu công ty</a></li>
-                            <li><a href="#">Tuyển dụng</a></li>
-                            <li><a href="#">Chính sách bảo hành</a></li>
-                        </ul>
+                    <div class="commit-item">
+                        <div class="commit-icon"><i class="fas fa-truck-fast"></i></div>
+                        <div class="commit-info">
+                            <h4>GIAO HỎA TỐC 2 GIỜ</h4>
+                            <p>Nội thành Hà Nội & Freeship toàn quốc</p>
+                        </div>
+                    </div>
+                    <div class="commit-item">
+                        <div class="commit-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+                        <div class="commit-info">
+                            <h4>BẢO HÀNH TẬN NƠI</h4>
+                            <p>Đội ngũ kỹ thuật hỗ trợ chuyên nghiệp 24/7</p>
+                        </div>
                     </div>
                 </div>
-                <div class="copyright">&copy; 2026 TBOYTECH - Mang công nghệ đến với hiện tại</div>
             </div>
-        </footer>
-    </div>
+        </section>
 
-    <!-- Trang danh mục (Bento Grid) -->
-    <div id="category-page" class="category-page">
-        <div class="container">
-            <button class="btn-back" onclick="window.backToHome()"><i class="fas fa-arrow-left"></i> Quay lại Trang chủ</button>
-            <h2 id="cat-page-title" class="section-title text-shine" style="margin-top: 20px;">DANH MỤC</h2>
-            <div class="grid" id="cat-page-grid"></div>
-        </div>
-    </div>
+        <!-- FLASH SALE COUNTDOWN SECTION -->
+        <section class="flash-sale-section" id="flash-sale">
+            <div class="container">
+                <div class="flash-sale-header">
+                    <div class="flash-sale-title-wrap">
+                        <div class="fs-icon-flame"><i class="fas fa-bolt"></i></div>
+                        <div>
+                            <h2 class="section-title">GIỜ VÀNG GIÁ SỐC</h2>
+                            <p class="section-sub">Ưu đãi giảm giá đặc quyền - Số lượng có hạn</p>
+                        </div>
+                    </div>
+                    <div class="countdown-timer-box">
+                        <span class="timer-label">KẾT THÚC TRONG:</span>
+                        <div class="timer-digits">
+                            <div class="timer-block"><span id="fs-hours">08</span><small>Giờ</small></div>
+                            <span class="timer-colon">:</span>
+                            <div class="timer-block"><span id="fs-mins">45</span><small>Phút</small></div>
+                            <span class="timer-colon">:</span>
+                            <div class="timer-block"><span id="fs-secs">30</span><small>Giây</small></div>
+                        </div>
+                    </div>
+                </div>
 
-    <!-- Giỏ hàng -->
-    <div class="cart-overlay" onclick="window.toggleCart()"></div>
-    <div class="cart-sidebar">
-        <div class="cart-header">
-            <h3 class="text-shine">GIỎ HÀNG</h3>
-            <i class="fas fa-times" onclick="window.toggleCart()"></i>
-        </div>
-        <div id="cartList" class="cart-body"></div>
-        <div class="cart-footer">
-            <div class="cart-total-row">
-                <span>Tổng tiền:</span><span id="cartTotal">0₫</span>
+                <!-- Flash Sale Products Horizontal Scroll -->
+                <div class="flash-sale-scroll-container">
+                    <div class="product-cards-row" id="flashSaleRow">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
-                <button class="btn-buy-now" style="width: 100%; border-radius: 8px; justify-content: center;" onclick="window.openCheckoutModal()">
-                    <i class="fas fa-shipping-fast"></i> ĐẶT HÀNG TRỰC TIẾP
+        </section>
+
+        <!-- ADVANCED FILTER & SORT BAR -->
+        <section class="filter-toolbar-section">
+            <div class="container">
+                <div class="filter-toolbar">
+                    <!-- Price Range Chips -->
+                    <div class="filter-group">
+                        <span class="filter-label"><i class="fas fa-filter"></i> Lọc giá:</span>
+                        <div class="filter-chips">
+                            <button class="filter-chip active" data-price="all" onclick="window.applyPriceFilter('all', this)">Tất cả</button>
+                            <button class="filter-chip" data-price="under-5m" onclick="window.applyPriceFilter('under-5m', this)">&lt; 5 Triệu</button>
+                            <button class="filter-chip" data-price="5m-20m" onclick="window.applyPriceFilter('5m-20m', this)">5Tr - 20Tr</button>
+                            <button class="filter-chip" data-price="20m-50m" onclick="window.applyPriceFilter('20m-50m', this)">20Tr - 50Tr</button>
+                            <button class="filter-chip" data-price="over-50m" onclick="window.applyPriceFilter('over-50m', this)">&gt; 50 Triệu</button>
+                        </div>
+                    </div>
+
+                    <!-- Stock Status & Sort Dropdown -->
+                    <div class="sort-group">
+                        <label class="stock-checkbox">
+                            <input type="checkbox" id="stockOnlyCheckbox" onchange="window.applyStockFilter(this.checked)">
+                            <span>Chỉ hiện còn hàng</span>
+                        </label>
+
+                        <div class="custom-select-box">
+                            <i class="fas fa-arrow-down-short-wide select-icon"></i>
+                            <select id="sortSelect" onchange="window.applySorting(this.value)">
+                                <option value="default">Sắp xếp: Mặc định</option>
+                                <option value="price-asc">Giá: Thấp đến Cao</option>
+                                <option value="price-desc">Giá: Cao đến Thấp</option>
+                                <option value="name-asc">Tên: A - Z</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DYNAMIC PRODUCT CATEGORIES SECTIONS -->
+        <div id="dynamic-sections">
+            <div class="loading-state-box">
+                <div class="spinner-neon"></div>
+                <p>Đang đồng bộ dữ liệu kho hàng TBOYTECH...</p>
+            </div>
+        </div>
+
+        <!-- ORDER TRACKING LOOKUP SECTION -->
+        <section class="order-tracking-section" id="tracking-section">
+            <div class="container">
+                <div class="tracking-card">
+                    <div class="tracking-left">
+                        <span class="sub-badge"><i class="fas fa-truck-fast"></i> ORDER TRACKING</span>
+                        <h2>TRA CỨU TRẠNG THÁI ĐƠN HÀNG</h2>
+                        <p>Nhập số điện thoại đặt hàng để kiểm tra tiến độ giao hàng, mã vận đơn và tình trạng xác nhận đơn của bạn.</p>
+                        
+                        <div class="tracking-input-form">
+                            <input type="tel" id="trackPhoneInput" placeholder="Nhập số điện thoại người nhận (10 chữ số)..." maxlength="11">
+                            <button class="btn-track-submit" onclick="window.lookupOrder()">
+                                <span>Tra cứu ngay</span>
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        <div id="trackingResultBox" class="tracking-result-box" style="display: none;"></div>
+                    </div>
+                    <div class="tracking-right">
+                        <div class="tracking-steps-preview">
+                            <div class="t-step active"><span class="step-dot">1</span><div class="step-text"><b>Tiếp nhận đơn hàng</b><small>TBOYTECH ghi nhận</small></div></div>
+                            <div class="t-step active"><span class="step-dot">2</span><div class="step-text"><b>Kiểm tra & Đóng gói</b><small>Dán tem niêm phong QC</small></div></div>
+                            <div class="t-step active"><span class="step-dot">3</span><div class="step-text"><b>Đang giao hàng</b><small>Hỏa tốc hoặc chuyển phát nhanh</small></div></div>
+                            <div class="t-step"><span class="step-dot">4</span><div class="step-text"><b>Giao thành công</b><small>Kích hoạt bảo hành điện tử</small></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REVIEWS & TESTIMONIALS SECTION -->
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="section-center-header">
+                    <span class="sub-badge">ĐÁNH GIÁ THỰC TẾ</span>
+                    <h2 class="section-title">KHÁCH HÀNG NÓI GÌ VỀ TBOYTECH</h2>
+                    <p class="section-sub">Hơn 5,000+ game thủ & khách hàng doanh nghiệp đã tin tưởng đồng hành</p>
+                </div>
+
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="review-text">"Build bộ PC TBOY Titan Đột Phá tại đây chạy mượt không tì vết. Dây đi gọn gàng, tản nước mát rượi, giao hàng đúng hẹn tại Hà Nội. Chủ shop tư vấn siêu có tâm!"</p>
+                        <div class="reviewer-meta">
+                            <div class="reviewer-avatar">HA</div>
+                            <div>
+                                <span class="reviewer-name">Hoàng Anh</span>
+                                <span class="reviewer-verified"><i class="fas fa-check-circle"></i> Đã mua PC TBOY Titan</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="review-text">"Phím Wooting 60HE+ và chuột Razer DeathAdder V3 Pro hàng chuẩn chính hãng, bóc seal cực phê. Rapid Trigger chơi Valorant leo rank Immortal cực đã!"</p>
+                        <div class="reviewer-meta">
+                            <div class="reviewer-avatar">TN</div>
+                            <div>
+                                <span class="reviewer-name">Tuấn Nam</span>
+                                <span class="reviewer-verified"><i class="fas fa-check-circle"></i> Đã mua Wooting 60HE+</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="review-text">"Ghế Herman Miller Aeron ngồi làm việc cả ngày không mỏi lưng tí nào. Chế độ bảo hành và giao lắp tận nhà của TBOYTECH rất chuẩn chỉnh. Rất đáng tiền!"</p>
+                        <div class="reviewer-meta">
+                            <div class="reviewer-avatar">ĐQ</div>
+                            <div>
+                                <span class="reviewer-name">Đăng Quang</span>
+                                <span class="reviewer-verified"><i class="fas fa-check-circle"></i> Đã mua Herman Miller</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-top">
+            <div class="footer-grid">
+                <!-- Col 1: About -->
+                <div class="footer-col about-col">
+                    <a href="#" class="brand-logo footer-logo">
+                        <div class="logo-symbol"><i class="fas fa-microchip"></i></div>
+                        <span class="brand-name">TBOY<span>TECH</span></span>
+                    </a>
+                    <p class="footer-desc">Hệ thống phân phối PC High-End, Thiết bị phần cứng, Laptop cao cấp & Gaming Gear hàng đầu Việt Nam. Khẳng định chất lượng qua từng cấu hình.</p>
+                    
+                    <div class="footer-social-links">
+                        <a href="https://www.facebook.com/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.youtube.com/" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.tiktok.com/" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://zalo.me/0984215380" target="_blank" title="Zalo"><i class="fas fa-comment-dots"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Liên hệ -->
+                <div class="footer-col contact-col">
+                    <h3 class="footer-col-title">THÔNG TIN LIÊN HỆ</h3>
+                    <ul class="footer-info-list">
+                        <li><i class="fas fa-location-dot"></i> <span>Hà Nội, Việt Nam</span></li>
+                        <li><i class="fas fa-phone-volume"></i> <span>Hotline: <b>0984 215 380</b> (Hỗ trợ 24/7)</span></li>
+                        <li><i class="fas fa-envelope"></i> <span>Email: ducthuanth.2008@gmail.com</span></li>
+                        <li><i class="fas fa-clock"></i> <span>Giờ mở cửa: 08:30 - 21:30 (Cả CN & Lễ)</span></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Chính sách -->
+                <div class="footer-col links-col">
+                    <h3 class="footer-col-title">CHÍNH SÁCH BÁN HÀNG</h3>
+                    <ul class="footer-links">
+                        <li><a href="#tracking-section" onclick="window.openOrderTracking()"><i class="fas fa-angle-right"></i> Tra cứu đơn hàng</a></li>
+                        <li><a href="javascript:void(0)" onclick="window.showPolicyModal('warranty')"><i class="fas fa-angle-right"></i> Chính sách bảo hành 36T</a></li>
+                        <li><a href="javascript:void(0)" onclick="window.showPolicyModal('return')"><i class="fas fa-angle-right"></i> Đổi trả 1 đổi 1 trong 30 ngày</a></li>
+                        <li><a href="javascript:void(0)" onclick="window.showPolicyModal('shipping')"><i class="fas fa-angle-right"></i> Vận chuyển & Giao hỏa tốc</a></li>
+                        <li><a href="javascript:void(0)" onclick="window.showPolicyModal('installment')"><i class="fas fa-angle-right"></i> Hướng dẫn trả góp 0%</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Thanh toán & Quản trị -->
+                <div class="footer-col pay-col">
+                    <h3 class="footer-col-title">PHƯƠNG THỨC THANH TOÁN</h3>
+                    <p class="pay-note">Hỗ trợ đa dạng phương thức an toàn:</p>
+                    <div class="pay-badges">
+                        <span class="pay-tag"><i class="fas fa-qrcode"></i> VietQR Napas</span>
+                        <span class="pay-tag"><i class="fas fa-money-bill-wave"></i> COD Tiền mặt</span>
+                        <span class="pay-tag"><i class="fas fa-credit-card"></i> Visa / Master</span>
+                        <span class="pay-tag"><i class="fas fa-percent"></i> Trả góp 0%</span>
+                    </div>
+
+                    <div class="admin-quick-access">
+                        <button class="btn-admin-access" onclick="window.openAdminAuthModal()">
+                            <i class="fas fa-shield-halved"></i>
+                            <span>Bảng Quản Trị Cửa Hàng (Admin)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>&copy; 2026 <b>TBOYTECH</b> - Bản quyền thuộc về TboyStudio. All rights reserved.</p>
+                <div class="bottom-links">
+                    <span>Designed with Modern Aesthetic & Liquid Glass</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALS & DRAWERS ==================== -->
+
+    <!-- 1. SLIDE-OVER CART DRAWER -->
+    <div class="cart-drawer-overlay" id="cartOverlay" onclick="window.toggleCart()"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <div class="cart-header-title">
+                <i class="fas fa-bag-shopping text-cyan"></i>
+                <h3>GIỎ HÀNG CỦA BẠN (<span id="cartDrawerCount">0</span>)</h3>
+            </div>
+            <button class="btn-close-drawer" onclick="window.toggleCart()" aria-label="Đóng"><i class="fas fa-times"></i></button>
+        </div>
+
+        <!-- Free Shipping Progress -->
+        <div class="free-shipping-progress" id="freeShippingBox">
+            <div class="fs-text" id="fsProgressText">Mua thêm <b>2.000.000₫</b> để được FREESHIP!</div>
+            <div class="fs-bar-track">
+                <div class="fs-bar-fill" id="fsProgressFill" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <div class="cart-drawer-body" id="cartDrawerList">
+            <!-- Dynamic Cart Items -->
+        </div>
+
+        <div class="cart-drawer-footer">
+            <!-- Voucher Input Box -->
+            <div class="voucher-box">
+                <div class="voucher-input-wrap">
+                    <i class="fas fa-ticket-simple"></i>
+                    <input type="text" id="voucherInput" placeholder="Nhập mã ưu đãi (VD: TBOY2026, FREESHIP)...">
+                    <button class="btn-apply-voucher" onclick="window.applyVoucher()">Áp dụng</button>
+                </div>
+                <div id="voucherNotice" class="voucher-notice"></div>
+            </div>
+
+            <!-- Price Breakdown -->
+            <div class="cart-summary-table">
+                <div class="summary-row">
+                    <span>Tạm tính:</span>
+                    <span id="cartSubtotal">0₫</span>
+                </div>
+                <div class="summary-row discount-row" id="cartDiscountRow" style="display: none;">
+                    <span>Giảm giá Voucher:</span>
+                    <span id="cartDiscount">-0₫</span>
+                </div>
+                <div class="summary-row">
+                    <span>Phí giao hàng:</span>
+                    <span id="cartShippingFee" class="text-green">Miễn phí</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>TỔNG TIỀN:</span>
+                    <span class="total-amount" id="cartFinalTotal">0₫</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="cart-action-buttons">
+                <button class="btn-checkout-primary" onclick="window.openCheckoutModal()">
+                    <i class="fas fa-credit-card"></i>
+                    <span>TIẾN HÀNH ĐẶT HÀNG NGAY</span>
                 </button>
-                <button class="btn-zalo" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ccc;" onclick="window.checkoutAction('zalo')">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Icon_of_Zalo.svg/1200px-Icon_of_Zalo.svg.png" width="16" style="filter: brightness(0) invert(1); opacity: 0.7;">
-                    Cần tư vấn thêm? Liên hệ Zalo
+                <button class="btn-checkout-zalo" onclick="window.startCheckout('zalo')">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Icon_of_Zalo.svg/120px-Icon_of_Zalo.svg.png" width="18" alt="Zalo">
+                    <span>Tư vấn & Chốt đơn qua Zalo</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 2. PRODUCT DETAIL & QUICK VIEW MODAL -->
+    <div class="modal-backdrop" id="productModalBackdrop" onclick="window.closeProductModal(event)">
+        <div class="product-modal-dialog">
+            <button class="modal-close-icon" onclick="window.closeProductModalDirect()"><i class="fas fa-times"></i></button>
+            <div class="product-modal-body" id="productModalBody">
+                <!-- Injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. CHECKOUT MODAL (COD & VIETQR PAYMENT) -->
+    <div class="modal-backdrop" id="checkoutModalBackdrop">
+        <div class="checkout-modal-dialog">
+            <button class="modal-close-icon" onclick="window.closeCheckoutModal()"><i class="fas fa-times"></i></button>
+            
+            <div class="checkout-modal-header">
+                <i class="fas fa-shield-heart text-cyan"></i>
+                <h2>XÁC NHẬN THÔNG TIN ĐẶT HÀNG</h2>
+                <p>Vui lòng điền thông tin chính xác để TBOYTECH chuyển phát hàng tận nơi</p>
+            </div>
+
+            <div class="checkout-modal-content">
+                <!-- Customer Info Form -->
+                <div class="checkout-form">
+                    <div class="form-group">
+                        <label for="cusName">Họ và tên người nhận <span class="req">*</span></label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="cusName" placeholder="Ví dụ: Nguyễn Văn A" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cusPhone">Số điện thoại liên hệ <span class="req">*</span></label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" id="cusPhone" placeholder="Ví dụ: 0984215380" maxlength="11" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="cusEmail">Email nhận hóa đơn (Không bắt buộc)</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="cusEmail" placeholder="email@gmail.com">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cusAddress">Địa chỉ nhận hàng chi tiết <span class="req">*</span></label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <input type="text" id="cusAddress" placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành..." required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cusNote">Ghi chú giao hàng</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-pen"></i>
+                            <textarea id="cusNote" rows="2" placeholder="Thời gian nhận hàng thuận tiện, yêu cầu đóng gói hoặc lắp đặt..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method Selection -->
+                    <div class="form-group">
+                        <label class="section-label-sm">Chọn phương thức thanh toán:</label>
+                        <div class="payment-methods-grid">
+                            <label class="payment-method-card active" onclick="window.selectPaymentMethod('vietqr', this)">
+                                <input type="radio" name="payMethod" value="vietqr" checked>
+                                <div class="pm-icon"><i class="fas fa-qrcode"></i></div>
+                                <div class="pm-text">
+                                    <b>Chuyển khoản VietQR (Khuyên dùng)</b>
+                                    <small>Quét mã QR tự động điền STK & số tiền, xác nhận tức thì</small>
+                                </div>
+                            </label>
+
+                            <label class="payment-method-card" onclick="window.selectPaymentMethod('cod', this)">
+                                <input type="radio" name="payMethod" value="cod">
+                                <div class="pm-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+                                <div class="pm-text">
+                                    <b>Thanh toán COD khi nhận hàng</b>
+                                    <small>Kiểm tra hàng trước khi thanh toán cho shipper</small>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Mini Order Review Inside Modal -->
+                    <div class="checkout-order-review" id="checkoutOrderReview">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <button class="btn-submit-order" id="btnSubmitOrder" onclick="window.processSubmitOrder()">
+                        <i class="fas fa-check-circle"></i>
+                        <span>HOÀN TẤT ĐẶT HÀNG (<span id="checkoutSubmitTotal">0₫</span>)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. VIETQR PAYMENT MODAL (Tự động sinh mã VietQR chuẩn ngân hàng) -->
+    <div class="modal-backdrop" id="vietqrModalBackdrop">
+        <div class="vietqr-modal-dialog">
+            <button class="modal-close-icon" onclick="window.closeVietQRModal()"><i class="fas fa-times"></i></button>
+            <div class="vietqr-modal-header">
+                <span class="sub-badge bg-green"><i class="fas fa-check"></i> ĐƠN HÀNG ĐÃ ĐƯỢC TẠO</span>
+                <h2>THANH TOÁN QUA VIETQR NAPAS 24/7</h2>
+                <p>Mở ứng dụng Ngân hàng bất kỳ (MB, Vietcombank, Techcombank, VPBank...) và quét mã bên dưới</p>
+            </div>
+
+            <div class="vietqr-modal-content">
+                <div class="qr-code-box">
+                    <img id="vietqrImage" src="" alt="Mã QR Chuyển Khoản VietQR" class="qr-img">
+                    <div class="qr-timer-note"><i class="fas fa-shield-alt text-cyan"></i> Thanh toán an toàn qua cổng liên ngân hàng NAPAS</div>
+                </div>
+
+                <div class="bank-transfer-info-card">
+                    <div class="bt-row">
+                        <span class="bt-label">Ngân hàng:</span>
+                        <span class="bt-val font-bold">MB BANK (Quân Đội)</span>
+                    </div>
+                    <div class="bt-row">
+                        <span class="bt-label">Số tài khoản:</span>
+                        <div class="bt-copy-group">
+                            <span class="bt-val font-mono" id="bankAccNum">0984215380</span>
+                            <button class="btn-copy-sm" onclick="window.copyToClipboard('0984215380', 'Đã sao chép số tài khoản!')"><i class="far fa-copy"></i> Sao chép</button>
+                        </div>
+                    </div>
+                    <div class="bt-row">
+                        <span class="bt-label">Chủ tài khoản:</span>
+                        <span class="bt-val font-bold">NGUYEN DUC THUAN</span>
+                    </div>
+                    <div class="bt-row">
+                        <span class="bt-label">Số tiền chuyển:</span>
+                        <span class="bt-val font-bold text-cyan text-lg" id="qrTransferAmount">0₫</span>
+                    </div>
+                    <div class="bt-row">
+                        <span class="bt-label">Nội dung chuyển khoản:</span>
+                        <div class="bt-copy-group">
+                            <span class="bt-val font-mono text-amber" id="qrTransferCode">TBOY123456</span>
+                            <button class="btn-copy-sm" onclick="window.copyToClipboard(document.getElementById('qrTransferCode').innerText, 'Đã sao chép nội dung!')"><i class="far fa-copy"></i> Sao chép</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vietqr-actions">
+                    <button class="btn-primary-glow w-100" onclick="window.confirmPaidAction()">
+                        <i class="fas fa-check-double"></i>
+                        <span>TÔI ĐÃ CHUYỂN KHOẢN THÀNH CÔNG</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. SUCCESS MODAL -->
+    <div class="modal-backdrop" id="successModalBackdrop">
+        <div class="status-modal-dialog">
+            <div class="status-icon-circle success">
+                <i class="fas fa-circle-check"></i>
+            </div>
+            <h2 class="status-title">ĐẶT HÀNG THÀNH CÔNG!</h2>
+            <p class="status-desc" id="successOrderMsg">Cảm ơn bạn đã lựa chọn TBOYTECH. Mã đơn hàng của bạn là <b id="successOrderId">#TBOY-0000</b>. Chuyên viên kỹ thuật sẽ liên hệ trong ít phút để xác nhận và chuẩn bị đơn hàng.</p>
+            
+            <div class="status-info-box">
+                <div class="si-item"><i class="fas fa-phone-alt"></i> Hotline hỗ trợ: <b>0984 215 380</b></div>
+                <div class="si-item"><i class="fas fa-truck-ramp-box"></i> Trạng thái: <b>Đang đóng gói & chuẩn bị giao</b></div>
+            </div>
+
+            <div class="status-actions">
+                <button class="btn-primary-glow" onclick="window.closeSuccessModal()">
+                    <span>Tiếp Tục Mua Sắm</span>
+                    <i class="fas fa-arrow-right"></i>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Modal Chi tiết sản phẩm -->
-    <div class="product-modal" id="productModal">
-        <div class="modal-content"></div>
-    </div>
+    <!-- 6. WISHLIST DRAWER -->
+    <div class="cart-drawer-overlay" id="wishlistOverlay" onclick="window.closeWishlistDrawer()"></div>
+    <aside class="cart-drawer" id="wishlistDrawer">
+        <div class="cart-drawer-header">
+            <div class="cart-header-title">
+                <i class="fas fa-heart text-red"></i>
+                <h3>SẢN PHẨM YÊU THÍCH (<span id="wishlistDrawerCount">0</span>)</h3>
+            </div>
+            <button class="btn-close-drawer" onclick="window.closeWishlistDrawer()" aria-label="Đóng"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-drawer-body" id="wishlistDrawerList">
+            <!-- Dynamic Wishlist Items -->
+        </div>
+    </aside>
 
-    <!-- Modal Đặt hàng Zalo -->
-    <div class="zalo-modal" id="zaloModal">
-        <div class="zalo-content">
-            <div class="zalo-icon"><i class="fas fa-clipboard-check"></i></div>
-            <h3 class="text-shine">ĐÃ COPY ĐƠN HÀNG!</h3>
-            <p style="color:#aaa; margin-bottom:20px; font-size: 0.9rem;">Hệ thống đã tự động copy nội dung đơn hàng vào bộ nhớ.</p>
-            <div class="instruction-box">
-                <div class="step"><span>1</span>
-                    <div class="step-text">Bấm nút <b>"Mở Zalo"</b> bên dưới</div>
-                </div>
-                <div class="step"><span>2</span>
-                    <div class="step-text">Chọn Chat với <b>TBOYTECH</b></div>
-                </div>
-                <div class="step"><span>3</span>
-                    <div class="step-text">Nhấn giữ ô chat -> Chọn <b>Dán</b> -> Gửi</div>
-                </div>
+    <!-- 7. COMPARE MODAL / DRAWER (So sánh 2 sản phẩm đối đầu) -->
+    <div class="modal-backdrop" id="compareModalBackdrop" onclick="window.closeCompareModal(event)">
+        <div class="compare-modal-dialog">
+            <button class="modal-close-icon" onclick="window.closeCompareModalDirect()"><i class="fas fa-times"></i></button>
+            <div class="compare-modal-header">
+                <i class="fas fa-code-compare text-cyan"></i>
+                <h2>SO SÁNH THÔNG SỐ CẤU HÌNH</h2>
+                <p>Đối chiếu chi tiết giữa 2 sản phẩm để lựa chọn cỗ máy phù hợp nhất</p>
             </div>
-            <div class="zalo-actions">
-                <button class="btn-cancel" onclick="window.closeZaloModal()">Hủy</button>
-                <button class="btn-zalo-go" onclick="window.goToZalo()">MỞ ZALO NGAY <i class="fas fa-arrow-right"></i></button>
-            </div>
+            <div class="compare-modal-body" id="compareModalBody"></div>
         </div>
     </div>
 
-    <!-- Modal Đặt hàng trực tiếp -->
-    <div class="auth-modal" id="checkoutModal">
-        <div class="auth-content" style="width: 500px; max-width: 95%;">
-            <i class="fas fa-times auth-close" onclick="window.closeCheckoutModal()"></i>
-            <h3 class="text-shine" style="margin-bottom: 20px;">THÔNG TIN GIAO HÀNG</h3>
-            <p style="color:#aaa; font-size:0.9rem; margin-bottom:20px;">Vui lòng điền thông tin để chúng tôi giao hàng đến bạn.</p>
-
-            <input type="text" id="cusName" placeholder="Họ và tên người nhận (*)" class="auth-input" style="text-align: left; letter-spacing: normal;">
-
-            <!-- Đã sửa: Giới hạn chỉ nhập số và tối đa 11 ký tự -->
-            <input type="tel" id="cusPhone" placeholder="Số điện thoại liên hệ (*)" class="auth-input" style="text-align: left; letter-spacing: normal;" pattern="[0-9]{10,11}" maxlength="11" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
-
-            <input type="text" id="cusAddress" placeholder="Địa chỉ giao hàng chi tiết (*)" class="auth-input" style="text-align: left; letter-spacing: normal;">
-            <textarea id="cusNote" placeholder="Ghi chú đơn hàng (Thời gian giao, yêu cầu thêm...)" class="auth-input" style="height: 80px; resize: none; font-family: inherit; text-align: left; letter-spacing: normal;"></textarea>
-
-            <button class="btn-auth" id="btnConfirmOrder" onclick="window.proceedDirectOrder()">XÁC NHẬN ĐẶT HÀNG</button>
-        </div>
-    </div>
-
-    <!-- Modal Đặt hàng thành công (Trực tiếp) -->
-    <div class="zalo-modal" id="successModal">
-        <div class="zalo-content">
-            <div class="zalo-icon"><i class="fas fa-check-circle" style="color: #00ff88;"></i></div>
-            <h3 class="text-shine">ĐẶT HÀNG THÀNH CÔNG!</h3>
-            <p style="color:#aaa; margin-bottom:20px; font-size: 0.9rem;">Hệ thống đã ghi nhận đơn hàng của bạn. TBOYTECH sẽ sớm gọi lại để xác nhận đơn hàng trong thời gian sớm nhất.</p>
-            <div class="zalo-actions">
-                <button class="btn-zalo-go" style="width: 100%; justify-content: center; background: #00ff88; color: #000;" onclick="window.closeSuccessModal()">ĐÓNG VÀ TIẾP TỤC MUA SẮM</button>
+    <!-- 8. ADMIN LOGIN MODAL (Bảo vệ trung tâm quản trị) -->
+    <div class="modal-backdrop" id="adminAuthBackdrop">
+        <div class="admin-auth-dialog">
+            <button class="modal-close-icon" onclick="window.closeAdminAuthModal()"><i class="fas fa-times"></i></button>
+            <div class="admin-auth-header">
+                <div class="auth-icon-circle"><i class="fas fa-shield-halved"></i></div>
+                <h3>BẢO MẬT QUẢN TRỊ VIÊN</h3>
+                <p>Nhập mã PIN hoặc mật khẩu quản trị để truy cập bảng điều khiển TBOYTECH</p>
+            </div>
+            <div class="admin-auth-form">
+                <div class="form-group">
+                    <input type="password" id="adminPassInput" placeholder="Nhập mã PIN quản trị..." autocomplete="current-password" onkeypress="if(event.key==='Enter') window.verifyAdminPass()">
+                </div>
+                <button class="btn-primary-glow w-100" onclick="window.verifyAdminPass()">
+                    <i class="fas fa-unlock"></i> ĐĂNG NHẬP HỆ THỐNG
+                </button>
+                <div class="auth-hint">Gợi ý cho chủ shop: Mật khẩu mặc định là <code>tboy2026</code> (hoặc ấn `Ctrl + Shift + A`)</div>
             </div>
         </div>
     </div>
 
-    <!-- Modal Đăng Nhập Google -->
-    <div class="auth-modal" id="authModal">
-        <div class="auth-content">
-            <i class="fas fa-times auth-close" onclick="window.closeAuthModal()"></i>
-            <h3 class="text-shine" style="margin-bottom: 10px;">XÁC THỰC THÀNH VIÊN</h3>
-            <p style="color:#aaa; font-size:0.9rem; margin-bottom:20px;">Đăng nhập nhanh bằng tài khoản Google để bảo vệ đơn hàng của bạn.</p>
+    <!-- 9. ADMIN DASHBOARD MODAL (Trung tâm kiểm soát đầy đủ cho chủ shop) -->
+    <div class="modal-backdrop" id="adminDashboardBackdrop">
+        <div class="admin-dashboard-dialog">
+            <!-- Dashboard Header -->
+            <div class="admin-header">
+                <div class="admin-title-wrap">
+                    <div class="admin-badge"><i class="fas fa-shield-alt"></i> TBOYTECH CONTROL CENTER</div>
+                    <h2>TRUNG TÂM QUẢN TRỊ CỬA HÀNG</h2>
+                </div>
+                <div class="admin-header-actions">
+                    <button class="btn-admin-action" onclick="window.exportProductsToCSV()"><i class="fas fa-file-excel"></i> Xuất Báo Cáo Excel</button>
+                    <button class="btn-admin-action btn-add-prod" onclick="window.openNewProductModal()"><i class="fas fa-plus"></i> Thêm Sản Phẩm</button>
+                    <button class="btn-close-admin" onclick="window.closeAdminDashboard()"><i class="fas fa-times"></i> Đóng</button>
+                </div>
+            </div>
 
-            <button class="btn-auth" style="background: #fff; color: #444; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; gap: 10px;" onclick="window.signInWithGoogle()">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" width="20" alt="Google"> 
-                ĐĂNG NHẬP BẰNG GOOGLE
-            </button>
+            <!-- KPI Metric Cards -->
+            <div class="admin-kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fas fa-boxes-stacked"></i></div>
+                    <div class="kpi-data">
+                        <span class="kpi-label">Tổng sản phẩm</span>
+                        <span class="kpi-val" id="kpiTotalProducts">28</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon text-green"><i class="fas fa-circle-check"></i></div>
+                    <div class="kpi-data">
+                        <span class="kpi-label">Sẵn hàng trong kho</span>
+                        <span class="kpi-val text-green" id="kpiInStock">26</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon text-red"><i class="fas fa-triangle-exclamation"></i></div>
+                    <div class="kpi-data">
+                        <span class="kpi-label">Tạm hết hàng</span>
+                        <span class="kpi-val text-red" id="kpiOutOfStock">2</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon text-amber"><i class="fas fa-sack-dollar"></i></div>
+                    <div class="kpi-data">
+                        <span class="kpi-label">Giá trị kho ước tính</span>
+                        <span class="kpi-val text-amber" id="kpiTotalStockValue">0₫</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Tabs Navigation -->
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="products" onclick="window.switchAdminTab('products', this)"><i class="fas fa-warehouse"></i> Quản Lý Kho & Sửa Giá Nhanh</button>
+                <button class="admin-tab" data-tab="orders" onclick="window.switchAdminTab('orders', this)"><i class="fas fa-clipboard-list"></i> Đơn Hàng Mới Nhận</button>
+            </div>
+
+            <!-- Admin Tab Content 1: Products Table -->
+            <div class="admin-tab-pane active" id="adminPaneProducts">
+                <div class="admin-table-search">
+                    <input type="text" id="adminSearchInput" placeholder="Tìm kiếm sản phẩm trong kho..." oninput="window.filterAdminProducts(this.value)">
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Ảnh</th>
+                                <th>ID</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Danh mục</th>
+                                <th>Giá bán (VNĐ)</th>
+                                <th>Tồn kho</th>
+                                <th>Trạng thái</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminProductsTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Admin Tab Content 2: Orders List -->
+            <div class="admin-tab-pane" id="adminPaneOrders">
+                <div class="orders-management-wrap" id="adminOrdersWrap">
+                    <p class="empty-state-text">Chưa có đơn hàng nào được lưu trong phiên.</p>
+                </div>
+            </div>
         </div>
     </div>
 
-    <div id="toast-container"></div>
+    <!-- 10. EDIT PRODUCT MODAL (Trong Admin) -->
+    <div class="modal-backdrop" id="editProductModalBackdrop">
+        <div class="edit-product-dialog">
+            <button class="modal-close-icon" onclick="window.closeEditProductModal()"><i class="fas fa-times"></i></button>
+            <h3 id="editProductTitle">CHỈNH SỬA SẢN PHẨM</h3>
+            
+            <form id="editProductForm" onsubmit="window.saveProductChanges(event)">
+                <input type="hidden" id="editProdId">
+                <div class="form-group">
+                    <label>Tên sản phẩm:</label>
+                    <input type="text" id="editProdName" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Giá bán (VNĐ):</label>
+                        <input type="number" id="editProdPrice" required min="0" step="10000">
+                    </div>
+                    <div class="form-group">
+                        <label>Số lượng tồn kho:</label>
+                        <input type="number" id="editProdQty" required min="0">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Danh mục (Type):</label>
+                        <input type="text" id="editProdType" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Ghi chú (Note):</label>
+                        <input type="text" id="editProdNote" placeholder="Ví dụ: Best Seller, Hot...">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>URL Hình ảnh:</label>
+                    <input type="text" id="editProdImg" required>
+                </div>
+                <div class="form-group">
+                    <label>Mô tả ngắn:</label>
+                    <input type="text" id="editProdDesc">
+                </div>
+                <div class="form-group">
+                    <label>Mô tả chi tiết kỹ thuật:</label>
+                    <textarea id="editProdDetailDesc" rows="3"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary-glass" onclick="window.closeEditProductModal()">Hủy</button>
+                    <button type="submit" class="btn-primary-glow">Lưu Thay Đổi</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
+    <!-- 11. POLICY MODAL -->
+    <div class="modal-backdrop" id="policyModalBackdrop" onclick="window.closePolicyModal(event)">
+        <div class="policy-modal-dialog">
+            <button class="modal-close-icon" onclick="window.closePolicyModalDirect()"><i class="fas fa-times"></i></button>
+            <div class="policy-modal-header" id="policyModalHeader"></div>
+            <div class="policy-modal-body" id="policyModalBody"></div>
+        </div>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION (Thanh điều hướng kiểu App di động) -->
+    <nav class="mobile-bottom-nav">
+        <a href="#home" class="b-nav-item active" onclick="window.navToHome(event)">
+            <i class="fas fa-house"></i>
+            <span>Trang chủ</span>
+        </a>
+        <a href="javascript:void(0)" class="b-nav-item" onclick="window.toggleAllCategoriesDropdown()">
+            <i class="fas fa-shapes"></i>
+            <span>Danh mục</span>
+        </a>
+        <a href="javascript:void(0)" class="b-nav-item b-cart" onclick="window.toggleCart()">
+            <div class="b-cart-badge-wrap">
+                <i class="fas fa-bag-shopping"></i>
+                <span class="badge-count" id="mobileBottomCartCount">0</span>
+            </div>
+            <span>Giỏ hàng</span>
+        </a>
+        <a href="#tracking-section" class="b-nav-item" onclick="window.openOrderTracking()">
+            <i class="fas fa-truck-fast"></i>
+            <span>Tra cứu</span>
+        </a>
+        <a href="javascript:void(0)" class="b-nav-item" onclick="window.openAdminAuthModal()">
+            <i class="fas fa-user-shield"></i>
+            <span>Quản trị</span>
+        </a>
+    </nav>
+
+    <!-- FLOATING CONTACT ACTIONS WIDGET (Zalo & Hotline luôn sẵn sàng) -->
+    <div class="floating-contact-widget">
+        <a href="https://zalo.me/0984215380" target="_blank" class="f-btn f-zalo" title="Chat Zalo ngay">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Icon_of_Zalo.svg/120px-Icon_of_Zalo.svg.png" alt="Zalo">
+            <span class="f-tooltip">Chat Zalo 24/7</span>
+        </a>
+        <a href="tel:0984215380" class="f-btn f-hotline" title="Gọi Hotline">
+            <i class="fas fa-phone-volume"></i>
+            <span class="f-tooltip">Gọi 0984 215 380</span>
+        </a>
+        <button class="f-btn f-back-top" id="btnBackToTop" onclick="window.scrollToTop()" title="Lên đầu trang">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS CONTAINER -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- SCRIPT MODULE -->
     <script type="module" src="script.js"></script>
 </body>
 
