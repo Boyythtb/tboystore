@@ -758,3 +758,126 @@ body::before {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
 }
+
+/* 11. ACCOUNT BUTTON, DROPDOWN & GOOGLE SIGN-IN MODAL */
+.account-menu-wrap {
+    position: relative;
+}
+
+.account-btn-pill {
+    background: var(--studio-white) !important;
+    color: var(--studio-ink) !important;
+    border: 1px solid var(--studio-border-mid) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 0 #dad6cd, 0 4px 10px rgba(24, 24, 22, 0.05) !important;
+    transition: transform 0.18s var(--spring-bounce), box-shadow 0.18s ease !important;
+}
+
+.account-btn-pill:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 5px 0 #dad6cd, 0 8px 16px rgba(24, 24, 22, 0.08) !important;
+}
+
+.account-btn-pill:active {
+    transform: translateY(2px) !important;
+    box-shadow: 0 1px 0 #dad6cd !important;
+}
+
+.user-avatar-sm {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--studio-orange);
+}
+
+.account-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 230px;
+    background: var(--studio-white);
+    border: 1px solid var(--studio-border-mid);
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 18px 40px rgba(24, 24, 22, 0.16);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.18s ease, transform 0.2s var(--spring-bounce), visibility 0.18s ease;
+    z-index: 1500;
+}
+
+.account-dropdown.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.acc-drop-info {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--studio-border-soft);
+}
+
+.acc-drop-info b {
+    font-size: 0.9rem;
+    color: var(--studio-ink);
+}
+
+.acc-drop-info small {
+    font-size: 0.76rem;
+    color: var(--studio-muted);
+    word-break: break-all;
+}
+
+.acc-drop-logout {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 9px;
+    background: #fef2f2;
+    color: #dc2626;
+    font-weight: 700;
+    font-size: 0.84rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.acc-drop-logout:hover {
+    background: #fee2e2;
+}
+
+.user-auth-icon {
+    background: rgba(255, 85, 0, 0.12) !important;
+    color: var(--studio-orange) !important;
+}
+
+.btn-google-signin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 18px;
+    border-radius: 12px;
+    background: var(--studio-white);
+    color: var(--studio-ink);
+    border: 1.5px solid var(--studio-border-mid);
+    font-weight: 700;
+    font-size: 0.92rem;
+    box-shadow: 0 4px 0 #d5d1c8, 0 8px 18px rgba(24, 24, 22, 0.08);
+    transition: transform 0.18s var(--spring-bounce), box-shadow 0.18s ease;
+}
+
+.btn-google-signin:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #d5d1c8, 0 12px 24px rgba(24, 24, 22, 0.12);
+}
+
+.btn-google-signin:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #d5d1c8;
+}

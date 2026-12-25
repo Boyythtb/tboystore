@@ -110,6 +110,25 @@
                     </div>
                 </a>
 
+                <!-- Account / Google Login Button -->
+                <div class="account-menu-wrap" id="accountMenuWrap">
+                    <button class="action-btn account-btn-pill" id="headerAccountBtn" onclick="window.handleHeaderAccountClick(event)" title="Tài khoản">
+                        <div class="action-icon-badge" id="accountAvatarWrap">
+                            <i class="far fa-user"></i>
+                        </div>
+                        <span class="btn-label hide-mobile" id="accountBtnLabel">Đăng nhập</span>
+                    </button>
+                    <div class="account-dropdown" id="accountDropdown">
+                        <div class="acc-drop-info">
+                            <b id="accDropName">Thành viên</b>
+                            <small id="accDropEmail"></small>
+                        </div>
+                        <button class="acc-drop-logout" onclick="window.signOutUser()">
+                            <i class="fas fa-right-from-bracket"></i> Đăng xuất
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Wishlist Button -->
                 <button class="action-btn wishlist-btn" onclick="window.openWishlistDrawer()" title="Danh sách yêu thích">
                     <div class="action-icon-badge">
@@ -791,6 +810,24 @@
                 <p>Đối chiếu chi tiết giữa 2 sản phẩm để lựa chọn cỗ máy phù hợp nhất</p>
             </div>
             <div class="compare-modal-body" id="compareModalBody"></div>
+        </div>
+    </div>
+
+    <!-- 8B. USER GOOGLE LOGIN MODAL -->
+    <div class="modal-backdrop" id="userAuthBackdrop">
+        <div class="admin-auth-dialog user-auth-dialog">
+            <button class="modal-close-icon" onclick="window.closeUserAuthModal()"><i class="fas fa-times"></i></button>
+            <div class="admin-auth-header">
+                <div class="auth-icon-circle user-auth-icon"><i class="fas fa-user-check"></i></div>
+                <h3>ĐĂNG NHẬP TÀI KHOẢN</h3>
+                <p>Đăng nhập nhanh bằng Google để lưu thông tin và tự động điền khi đặt hàng.</p>
+            </div>
+            <div class="admin-auth-form">
+                <button class="btn-google-signin w-100" onclick="window.signInWithGoogle()">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" width="20" height="20">
+                    <span>TIẾP TỤC VỚI GOOGLE</span>
+                </button>
+            </div>
         </div>
     </div>
 

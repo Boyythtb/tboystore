@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getDatabase, ref, onValue, set, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
 /* ==========================================================================
    TBOYTECH E-COMMERCE CORE SYSTEM
@@ -29,6 +29,9 @@ try {
     auth.useDeviceLanguage();
     onAuthStateChanged(auth, (user) => {
         currentUser = user || null;
+        if (typeof window.updateUserAuthUI === 'function') {
+            window.updateUserAuthUI();
+        }
     });
 } catch (error) {
     console.warn("⚠️ Firebase Auth offline mode.");
@@ -1707,3 +1710,93 @@ window.addEventListener('scroll', () => {
     document.addEventListener('DOMContentLoaded', checkAdminUrl);
     window.addEventListener('hashchange', checkAdminUrl);
 })();
+
+// User Google Login & Account UI (Firebase Auth)
+window.updateUserAuthUI = () => {
+    const label = document.getElementById('accountBtnLabel');
+    const avatarWrap = document.getElementById('accountAvatarWrap');
+    const dropName = document.getElementById('accDropName');
+    const dropEmail = document.getElementById('accDropEmail');
+    if (!label || !avatarWrap) return;
+
+    if (currentUser) {
+        const shortName = (currentUser.displayName || currentUser.email || 'Tài khoản').split(' ').slice(-2).join(' ');
+        label.textContent = shortName;
+        if (currentUser.photoURL) {
+            avatarWrap.innerHTML = `<img src="${currentUser.photoURL}" alt="Avatar" class="user-avatar-sm">`;
+        } else {
+            avatarWrap.innerHTML = `<i class="fas fa-user-check"></i>`;
+        }
+        if (dropName) dropName.textContent = currentUser.displayName || 'Thành viên TBOYTECH';
+        if (dropEmail) dropEmail.textContent = currentUser.email || '';
+
+        // Tự động điền thông tin vào form đặt hàng nếu đang trống
+        const cusName = document.getElementById('cusName');
+        const cusEmail = document.getElementById('cusEmail');
+        if (cusName && !cusName.value && currentUser.displayName) cusName.value = currentUser.displayName;
+        if (cusEmail && !cusEmail.value && currentUser.email) cusEmail.value = currentUser.email;
+    } else {
+        label.textContent = 'Đăng nhập';
+        avatarWrap.innerHTML = `<i class="far fa-user"></i>`;
+    }
+};
+
+window.handleHeaderAccountClick = (e) => {
+    if (e) e.stopPropagation();
+    if (currentUser) {
+        const drop = document.getElementById('accountDropdown');
+        if (drop) drop.classList.toggle('open');
+    } else {
+        const modal = document.getElementById('userAuthBackdrop');
+        if (modal) modal.classList.add('active');
+    }
+};
+
+window.closeUserAuthModal = () => {
+    const modal = document.getElementById('userAuthBackdrop');
+    if (modal) modal.classList.remove('active');
+};
+
+window.signInWithGoogle = async () => {
+    if (!auth) {
+        window.showToast('Firebase Auth chưa sẵn sàng!', 'warning');
+        return;
+    }
+    try {
+        const result = await signInWithPopup(auth, googleProvider);
+        currentUser = result.user;
+        window.closeUserAuthModal();
+        window.updateUserAuthUI();
+        window.showToast(`Xin chào ${currentUser.displayName || 'bạn'}!`);
+    } catch (err) {
+        console.warn('Google Sign-In error:', err);
+        window.showToast('Đăng nhập chưa hoàn tất hoặc bị hủy!', 'warning');
+    }
+};
+
+window.signOutUser = async () => {
+    if (!auth) return;
+    try {
+        await signOut(auth);
+        currentUser = null;
+        document.getElementById('accountDropdown')?.classList.remove('open');
+        window.updateUserAuthUI();
+        window.showToast('Đã đăng xuất tài khoản.');
+    } catch (err) {
+        console.warn('Sign-out error:', err);
+    }
+};
+
+document.addEventListener('click', (e) => {
+    const wrap = document.getElementById('accountMenuWrap');
+    const drop = document.getElementById('accountDropdown');
+    if (drop && drop.classList.contains('open') && wrap && !wrap.contains(e.target)) {
+        drop.classList.remove('open');
+    }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    if (typeof window.updateUserAuthUI === 'function') {
+        window.updateUserAuthUI();
+    }
+});
