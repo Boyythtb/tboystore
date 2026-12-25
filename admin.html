@@ -101,11 +101,11 @@
                 <div class="panel-toolbar">
                     <div class="status-filters" id="orderStatusFilters">
                         <button class="filter-chip active" onclick="window.filterOrdersByStatus('all', this)">Tất cả</button>
-                        <button class="filter-chip" onclick="window.filterOrdersByStatus('Chờ Zalo', this)">Chờ Zalo</button>
-                        <button class="filter-chip" onclick="window.filterOrdersByStatus('Chờ Xử Lý', this)">Chờ Xử Lý</button>
-                        <button class="filter-chip" onclick="window.filterOrdersByStatus('Đang Giao', this)">Đang Giao</button>
-                        <button class="filter-chip" onclick="window.filterOrdersByStatus('Hoàn tất', this)">Hoàn tất</button>
-                        <button class="filter-chip" onclick="window.filterOrdersByStatus('Đã Hủy', this)">Đã Hủy</button>
+                        <button class="filter-chip" onclick="window.filterOrdersByStatus('step1', this)">1. Tiếp nhận</button>
+                        <button class="filter-chip" onclick="window.filterOrdersByStatus('step2', this)">2. Đóng gói</button>
+                        <button class="filter-chip" onclick="window.filterOrdersByStatus('step3', this)">3. Đang giao</button>
+                        <button class="filter-chip" onclick="window.filterOrdersByStatus('step4', this)">4. Thành công</button>
+                        <button class="filter-chip" onclick="window.filterOrdersByStatus('cancel', this)">Hủy / Hoàn</button>
                     </div>
                     <input type="text" class="b2b-search" id="orderSearchInput" placeholder="Tìm mã đơn, tên, SĐT, email..." oninput="window.renderOrdersTable()">
                 </div>
@@ -116,9 +116,9 @@
                             <tr>
                                 <th>Mã đơn & Thời gian</th>
                                 <th>Khách hàng & Địa chỉ</th>
-                                <th>Sản phẩm</th>
+                                <th>Sản phẩm & Ghi chú</th>
                                 <th>Tổng tiền</th>
-                                <th>Trạng thái (Bấm để đổi)</th>
+                                <th>Trạng thái (1-Click)</th>
                             </tr>
                         </thead>
                         <tbody id="ordersTableBody">

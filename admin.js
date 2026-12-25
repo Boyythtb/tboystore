@@ -18,13 +18,11 @@ const ORDER_STATUSES = [
     "Kiểm tra & Đóng gói",
     "Đang giao hàng",
     "Giao thành công",
-    "Chờ Zalo",
-    "Chờ Xử Lý",
-    "Đang Giao",
-    "Đã Giao",
-    "Hoàn tất",
     "Hủy",
     "Hoàn trả",
+    "Chờ Zalo",
+    "Chờ Xử Lý",
+    "Hoàn tất",
     "Đã Hủy",
     "Đã Nhập Lại"
 ];
@@ -37,11 +35,24 @@ let customersList = [];
 let productsList = [];
 let activeOrderFilter = "all";
 
-const fmtVND = (n) => {
-    if (typeof n === "string" && n.includes("₫")) return n;
-    const num = Number(String(n || 0).replace(/[^\d.-]/g, "")) || 0;
-    return new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }).format(num);
-};
+// Parse chuẩn số tiền VNĐ (xử lý cả số 11400000 lẫn chuỗi "11.400.000 ₫")
+function parseVND(val) {
+    if (typeof val === "number") return Number.isFinite(val) ? val : 0;
+    const raw = String(val || "0").trim();
+    const digitsOnly = raw.replace(/[^\d-]/g, "");
+    return Number(digitsOnly) || 0;
+}
+
+const fmtVND = (n) => new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }).format(parseVND(n));
+
+function getOrderStepGroup(status) {
+    const s = (status || "").toLowerCase();
+    if (/hủy|hoàn trả|nhập lại/.test(s)) return "cancel";
+    if (/giao thành công|hoàn tất|đã giao/.test(s)) return "step4";
+    if (/đang giao|vận chuyển/.test(s)) return "step3";
+    if (/kiểm tra|đóng gói|chờ xử lý/.test(s)) return "step2";
+    return "step1";
+}
 
 function showToast(msg) {
     const box = document.getElementById("toastBox");
@@ -89,7 +100,7 @@ window.switchAdminTab = (tab, btn) => {
     const titles = {
         orders: ["QUẢN LÝ ĐƠN HÀNG", "Cập nhật trạng thái 1 chạm — đồng bộ trực tiếp Google Sheet & tồn kho Firebase"],
         customers: ["KHÁCH HÀNG CRM", "Theo dõi khách quen, tổng chi tiêu và lịch sử mua hàng"],
-        products: ["KHO SẢN PHẨM", "Chỉnh nhanh giá bán & tồn kho đồng bộ realtime với Store"]
+        products: ["KHO SẢN PHẨM", "Chỉnh giá & tồn kho đồng bộ 2 chiều với Google Sheet và Firebase"]
     };
     const [t, sub] = titles[tab] || titles.orders;
     document.getElementById("pageTitle").textContent = t;
@@ -97,7 +108,6 @@ window.switchAdminTab = (tab, btn) => {
 };
 
 function initDashboard() {
-    // 1. Realtime Firebase Products
     onValue(ref(db, "products"), (snap) => {
         const val = snap.val();
         productsList = val ? Object.values(val) : [];
@@ -107,7 +117,6 @@ function initDashboard() {
         window.renderProductsTable();
     });
 
-    // 2. Fetch Orders & Customers from Google Sheet Apps Script
     window.refreshAllData();
 }
 
@@ -134,8 +143,8 @@ window.refreshAllData = async () => {
         showToast("Đã đồng bộ dữ liệu mới nhất!");
     } catch (e) {
         console.warn(e);
-        document.getElementById("ordersTableBody").innerHTML = `<tr><td colspan="5" class="empty-cell">Apps Script chưa bật <b>action=adminOrders</b>. Cập nhật doGet trong Sheet để xem toàn bộ đơn!</td></tr>`;
-        document.getElementById("customersTableBody").innerHTML = `<tr><td colspan="5" class="empty-cell">Apps Script chưa bật <b>action=adminCustomers</b>.</td></tr>`;
+        document.getElementById("ordersTableBody").innerHTML = `<tr><td colspan="5" class="empty-cell">Chưa kết nối được Apps Script (kiểm tra lại bản triển khai doGet).</td></tr>`;
+        document.getElementById("customersTableBody").innerHTML = `<tr><td colspan="5" class="empty-cell">Chưa kết nối được dữ liệu khách hàng.</td></tr>`;
     }
 };
 
@@ -144,17 +153,20 @@ function updateKPIs() {
     document.getElementById("navCountCustomers").textContent = customersList.length;
     document.getElementById("kpiTotalOrders").textContent = ordersList.length;
 
-    const pending = ordersList.filter((o) => /chờ|đang giao/i.test(o.status || "")).length;
+    const pending = ordersList.filter((o) => {
+        const g = getOrderStepGroup(o.status);
+        return g === "step1" || g === "step2" || g === "step3";
+    }).length;
     document.getElementById("kpiPendingOrders").textContent = pending;
 
     const rev = ordersList
-        .filter((o) => /hoàn tất|đã giao/i.test(o.status || ""))
-        .reduce((sum, o) => sum + (Number(String(o.total || 0).replace(/[^\d.-]/g, "")) || 0), 0);
+        .filter((o) => getOrderStepGroup(o.status) === "step4")
+        .reduce((sum, o) => sum + parseVND(o.total), 0);
     document.getElementById("kpiRevenue").textContent = fmtVND(rev);
 }
 
-window.filterOrdersByStatus = (status, btn) => {
-    activeOrderFilter = status;
+window.filterOrdersByStatus = (group, btn) => {
+    activeOrderFilter = group;
     document.querySelectorAll("#orderStatusFilters .filter-chip").forEach((c) => c.classList.remove("active"));
     if (btn) btn.classList.add("active");
     window.renderOrdersTable();
@@ -166,8 +178,9 @@ window.renderOrdersTable = () => {
     const kw = (document.getElementById("orderSearchInput")?.value || "").toLowerCase().trim();
 
     const filtered = ordersList.filter((o) => {
-        const matchStatus = activeOrderFilter === "all" || (o.status || "").toLowerCase() === activeOrderFilter.toLowerCase();
-        const hay = `${o.orderId} ${o.customerName} ${o.authAccount} ${o.customerAddress} ${o.details}`.toLowerCase();
+        const grp = getOrderStepGroup(o.status);
+        const matchStatus = activeOrderFilter === "all" || grp === activeOrderFilter;
+        const hay = `${o.orderId} ${o.customerName} ${o.authAccount} ${o.customerAddress} ${o.details} ${o.note || ""}`.toLowerCase();
         return matchStatus && (!kw || hay.includes(kw));
     });
 
@@ -177,8 +190,9 @@ window.renderOrdersTable = () => {
     }
 
     tbody.innerHTML = filtered.map((o) => {
-        const st = o.status || "Chờ Xử Lý";
-        const cls = /hoàn tất|đã giao/i.test(st) ? "st-ok" : (/hủy|hoàn trả|nhập lại/i.test(st) ? "st-bad" : "st-warn");
+        const st = o.status || "Kiểm tra & Đóng gói";
+        const grp = getOrderStepGroup(st);
+        const cls = grp === "step4" ? "st-ok" : (grp === "cancel" ? "st-bad" : "st-warn");
         const opts = ORDER_STATUSES.map((opt) => `<option value="${opt}" ${opt === st ? "selected" : ""}>${opt}</option>`).join("");
         return `
             <tr>
@@ -191,7 +205,10 @@ window.renderOrdersTable = () => {
                     <small style="color:var(--muted);">${o.authAccount || ""}</small><br>
                     <small>${o.customerAddress || ""}</small>
                 </td>
-                <td style="white-space:pre-line; font-size:0.82rem;">${o.details || ""}</td>
+                <td style="font-size:0.82rem;">
+                    <div style="white-space:pre-line;">${o.details || ""}</div>
+                    ${o.note && o.note !== "Trống" ? `<small style="color:var(--muted); display:block; margin-top:4px;"><i class="fas fa-note-sticky"></i> ${o.note}</small>` : ""}
+                </td>
                 <td><b style="color:var(--orange); font-family:var(--font-mono);">${fmtVND(o.total)}</b></td>
                 <td>
                     <select class="status-select ${cls}" onchange="window.changeOrderStatus('${o.orderId}', this.value, this)">
@@ -274,10 +291,17 @@ window.renderProductsTable = () => {
 };
 
 window.updateProductField = async (id, field, val) => {
+    const numVal = Number(val) || 0;
+    // Cập nhật 2 chiều: vừa Firebase vừa Google Sheet (Products)
     try {
-        await update(ref(db, `products/${id}`), { [field]: Number(val) || 0 });
-        showToast(`Đã cập nhật #${id} (${field})`);
+        await update(ref(db, `products/${id}`), { [field]: numVal }).catch(() => {});
+        await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "updateProduct", id, field, value: numVal })
+        });
+        showToast(`Đã lưu #${id} (${field}: ${numVal}) vào Sheet & Firebase`);
     } catch (e) {
-        showToast("Lỗi ghi Firebase (cần kiểm tra quyền): " + e.message);
+        showToast("Lỗi đồng bộ sản phẩm: " + e.message);
     }
 };
