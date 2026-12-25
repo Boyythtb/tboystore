@@ -1823,11 +1823,7 @@ window.addEventListener('scroll', () => {
         const path = window.location.pathname.toLowerCase();
         const hash = window.location.hash.toLowerCase();
         if (params.has('admin') || hash === '#admin' || path.endsWith('/admin') || path.endsWith('/admin/')) {
-            setTimeout(() => {
-                if (typeof window.openAdminAuthModal === 'function') {
-                    window.openAdminAuthModal();
-                }
-            }, 300);
+            window.location.href = 'admin.html';
         }
     }
 

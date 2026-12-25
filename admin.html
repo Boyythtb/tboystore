@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TBOYTECH B2B — Trung Tâm Quản Lý Đơn Hàng & Kho</title>
+    <link rel="icon" href="https://img.icons8.com/fluency/48/processor.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- LOGIN GATE -->
+    <div class="auth-gate" id="authGate">
+        <div class="auth-card">
+            <div class="auth-badge"><i class="fas fa-shield-halved"></i> TBOYTECH B2B CONSOLE</div>
+            <h1>ĐĂNG NHẬP QUẢN TRỊ</h1>
+            <p>Quản lý tập trung Đơn hàng, Khách hàng CRM và Kho hàng Realtime.</p>
+            <input type="password" id="pinInput" placeholder="Nhập mã PIN quản trị..." autocomplete="current-password" onkeypress="if(event.key==='Enter') window.unlockAdmin()">
+            <button class="btn-3d-primary w-100" onclick="window.unlockAdmin()">
+                <i class="fas fa-unlock"></i> MỞ BẢNG ĐIỀU KHIỂN
+            </button>
+            <a href="index.html" class="back-store-link"><i class="fas fa-arrow-left"></i> Quay lại trang bán hàng</a>
+        </div>
+    </div>
+
+    <!-- MAIN B2B WORKSPACE -->
+    <div class="b2b-shell" id="b2bShell" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="b2b-sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-chip"><i class="fas fa-microchip"></i></div>
+                <div>
+                    <b>TBOYTECH</b>
+                    <small>B2B OPERATIONS</small>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-tab active" data-tab="orders" onclick="window.switchAdminTab('orders', this)">
+                    <i class="fas fa-receipt"></i>
+                    <span>Đơn hàng</span>
+                    <b class="nav-count" id="navCountOrders">0</b>
+                </button>
+                <button class="nav-tab" data-tab="customers" onclick="window.switchAdminTab('customers', this)">
+                    <i class="fas fa-users"></i>
+                    <span>Khách hàng CRM</span>
+                    <b class="nav-count" id="navCountCustomers">0</b>
+                </button>
+                <button class="nav-tab" data-tab="products" onclick="window.switchAdminTab('products', this)">
+                    <i class="fas fa-boxes-stacked"></i>
+                    <span>Kho sản phẩm</span>
+                    <b class="nav-count" id="navCountProducts">0</b>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="btn-3d-ghost w-100"><i class="fas fa-store"></i> Xem Store</a>
+                <button class="btn-logout-b2b w-100" onclick="window.lockAdmin()"><i class="fas fa-right-from-bracket"></i> Khóa phiên</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="b2b-main">
+            <header class="b2b-topbar">
+                <div>
+                    <h2 id="pageTitle">QUẢN LÝ ĐƠN HÀNG</h2>
+                    <small id="pageSubtitle">Cập nhật trạng thái 1 chạm — đồng bộ trực tiếp Google Sheet & tồn kho Firebase</small>
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn-3d-ghost" onclick="window.refreshAllData()">
+                        <i class="fas fa-rotate"></i> Làm mới dữ liệu
+                    </button>
+                </div>
+            </header>
+
+            <!-- KPI STRIP -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-label">TỔNG ĐƠN HÀNG</span>
+                    <strong class="kpi-val" id="kpiTotalOrders">0</strong>
+                </div>
+                <div class="kpi-card kpi-warn">
+                    <span class="kpi-label">CHỜ XỬ LÝ / GIAO</span>
+                    <strong class="kpi-val" id="kpiPendingOrders">0</strong>
+                </div>
+                <div class="kpi-card kpi-ok">
+                    <span class="kpi-label">DOANH THU ĐÃ GIAO</span>
+                    <strong class="kpi-val" id="kpiRevenue">0₫</strong>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">TỒN KHO SẢN PHẨM</span>
+                    <strong class="kpi-val" id="kpiStock">0</strong>
+                </div>
+            </section>
+
+            <!-- TAB 1: ORDERS -->
+            <section class="tab-panel active" id="panel-orders">
+                <div class="panel-toolbar">
+                    <div class="status-filters" id="orderStatusFilters">
+                        <button class="filter-chip active" onclick="window.filterOrdersByStatus('all', this)">Tất cả</button>
+                        <button class="filter-chip" onclick="window.filterOrdersByStatus('Chờ Zalo', this)">Chờ Zalo</button>
+                        <button class="filter-chip" onclick="window.filterOrdersByStatus('Chờ Xử Lý', this)">Chờ Xử Lý</button>
+                        <button class="filter-chip" onclick="window.filterOrdersByStatus('Đang Giao', this)">Đang Giao</button>
+                        <button class="filter-chip" onclick="window.filterOrdersByStatus('Hoàn tất', this)">Hoàn tất</button>
+                        <button class="filter-chip" onclick="window.filterOrdersByStatus('Đã Hủy', this)">Đã Hủy</button>
+                    </div>
+                    <input type="text" class="b2b-search" id="orderSearchInput" placeholder="Tìm mã đơn, tên, SĐT, email..." oninput="window.renderOrdersTable()">
+                </div>
+
+                <div class="table-card">
+                    <table class="b2b-table">
+                        <thead>
+                            <tr>
+                                <th>Mã đơn & Thời gian</th>
+                                <th>Khách hàng & Địa chỉ</th>
+                                <th>Sản phẩm</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái (Bấm để đổi)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <tr><td colspan="5" class="empty-cell">Đang tải danh sách đơn hàng...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 2: CUSTOMERS CRM -->
+            <section class="tab-panel" id="panel-customers">
+                <div class="panel-toolbar">
+                    <div class="panel-hint"><i class="fas fa-circle-info"></i> Dữ liệu CRM tổng hợp từ tab <b>KhachHang</b> trên Google Sheet</div>
+                    <input type="text" class="b2b-search" id="customerSearchInput" placeholder="Tìm khách hàng, SĐT, email..." oninput="window.renderCustomersTable()">
+                </div>
+                <div class="table-card">
+                    <table class="b2b-table">
+                        <thead>
+                            <tr>
+                                <th>Tài khoản xác thực / SĐT</th>
+                                <th>Phân hạng</th>
+                                <th>Số lần mua</th>
+                                <th>Tổng chi tiêu</th>
+                                <th>Lịch sử mã đơn</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTableBody">
+                            <tr><td colspan="5" class="empty-cell">Đang tải dữ liệu khách hàng...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 3: PRODUCTS INVENTORY -->
+            <section class="tab-panel" id="panel-products">
+                <div class="panel-toolbar">
+                    <div class="panel-hint"><i class="fas fa-bolt"></i> Sửa nhanh giá & tồn kho đồng bộ trực tiếp với Firebase</div>
+                    <input type="text" class="b2b-search" id="productSearchInput" placeholder="Tìm tên sản phẩm, mã ID, danh mục..." oninput="window.renderProductsTable()">
+                </div>
+                <div class="table-card">
+                    <table class="b2b-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Danh mục</th>
+                                <th>Giá bán (VNĐ)</th>
+                                <th>Tồn kho</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <tr><td colspan="5" class="empty-cell">Đang tải kho sản phẩm...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toastBox" class="b2b-toast-box"></div>
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
