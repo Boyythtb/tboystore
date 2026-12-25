@@ -57,7 +57,7 @@
             <div class="announcement-actions">
                 <a href="tel:0984215380"><i class="fas fa-headset"></i> Hotline: 0984 215 380</a>
                 <span class="divider-dot">•</span>
-                <a href="#tracking-section" onclick="window.openOrderTracking()"><i class="fas fa-truck-fast"></i> Tra cứu đơn hàng</a>
+                <a href="javascript:void(0)" onclick="window.openOrderTracking()"><i class="fas fa-truck-fast"></i> Tra cứu đơn hàng</a>
             </div>
         </div>
     </div>
@@ -129,6 +129,14 @@
                     </div>
                 </div>
 
+                <!-- My Orders Button -->
+                <button class="action-btn orders-btn-pill" onclick="window.openOrderTracking()" title="Đơn hàng của bạn">
+                    <div class="action-icon-badge">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <span class="btn-label hide-mobile">Đơn của tôi</span>
+                </button>
+
                 <!-- Wishlist Button -->
                 <button class="action-btn wishlist-btn" onclick="window.openWishlistDrawer()" title="Danh sách yêu thích">
                     <div class="action-icon-badge">
@@ -186,7 +194,7 @@
                 <div class="drawer-label">HỖ TRỢ & LIÊN HỆ</div>
                 <a href="tel:0984215380" class="drawer-link"><i class="fas fa-phone-alt"></i> Hotline: 0984 215 380</a>
                 <a href="https://zalo.me/0984215380" target="_blank" class="drawer-link"><i class="fas fa-comment-dots"></i> Chat Zalo trực tiếp</a>
-                <a href="#tracking-section" onclick="window.openOrderTracking(); window.toggleMenu();" class="drawer-link"><i class="fas fa-truck"></i> Tra cứu đơn hàng</a>
+                <a href="javascript:void(0)" onclick="window.openOrderTracking(); window.toggleMenu();" class="drawer-link"><i class="fas fa-truck"></i> Đơn hàng của tôi</a>
             </div>
         </div>
     </div>
@@ -386,36 +394,6 @@
                 <p>Đang đồng bộ dữ liệu kho hàng TBOYTECH...</p>
             </div>
         </div>
-
-        <!-- ORDER TRACKING LOOKUP SECTION -->
-        <section class="order-tracking-section" id="tracking-section">
-            <div class="container">
-                <div class="tracking-card">
-                    <div class="tracking-left">
-                        <span class="sub-badge"><i class="fas fa-truck-fast"></i> ORDER TRACKING</span>
-                        <h2>TRA CỨU TRẠNG THÁI ĐƠN HÀNG</h2>
-                        <p>Nhập số điện thoại đặt hàng để kiểm tra tiến độ giao hàng, mã vận đơn và tình trạng xác nhận đơn của bạn.</p>
-                        
-                        <div class="tracking-input-form">
-                            <input type="tel" id="trackPhoneInput" placeholder="Nhập số điện thoại người nhận (10 chữ số)..." maxlength="11">
-                            <button class="btn-track-submit" onclick="window.lookupOrder()">
-                                <span>Tra cứu ngay</span>
-                                <i class="fas fa-search"></i>
-                            </button>
-                        </div>
-                        <div id="trackingResultBox" class="tracking-result-box" style="display: none;"></div>
-                    </div>
-                    <div class="tracking-right">
-                        <div class="tracking-steps-preview">
-                            <div class="t-step active"><span class="step-dot">1</span><div class="step-text"><b>Tiếp nhận đơn hàng</b><small>TBOYTECH ghi nhận</small></div></div>
-                            <div class="t-step active"><span class="step-dot">2</span><div class="step-text"><b>Kiểm tra & Đóng gói</b><small>Dán tem niêm phong QC</small></div></div>
-                            <div class="t-step active"><span class="step-dot">3</span><div class="step-text"><b>Đang giao hàng</b><small>Hỏa tốc hoặc chuyển phát nhanh</small></div></div>
-                            <div class="t-step"><span class="step-dot">4</span><div class="step-text"><b>Giao thành công</b><small>Kích hoạt bảo hành điện tử</small></div></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
 
         <!-- REVIEWS & TESTIMONIALS SECTION -->
         <section class="testimonials-section">
@@ -784,6 +762,32 @@
             </div>
         </div>
     </div>
+
+    <!-- 6B. MY ORDERS & TRACKING DRAWER -->
+    <div class="cart-drawer-overlay" id="ordersDrawerOverlay" onclick="window.closeOrdersDrawer()"></div>
+    <aside class="cart-drawer orders-drawer" id="ordersDrawer">
+        <div class="cart-drawer-header">
+            <div class="cart-header-title">
+                <i class="fas fa-receipt text-cyan"></i>
+                <h3>ĐƠN HÀNG CỦA BẠN</h3>
+            </div>
+            <button class="btn-close-drawer" onclick="window.closeOrdersDrawer()" aria-label="Đóng"><i class="fas fa-times"></i></button>
+        </div>
+
+        <div class="orders-drawer-search">
+            <div class="tracking-input-form" style="margin:0; gap:8px;">
+                <input type="text" id="trackPhoneInput" placeholder="Nhập SĐT hoặc Mã đơn (TBS...)" onkeypress="if(event.key==='Enter') window.lookupOrder()">
+                <button class="btn-track-submit" onclick="window.lookupOrder()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="cart-drawer-body orders-drawer-body">
+            <div id="trackingResultBox" class="orders-list-wrap"></div>
+            <div id="orderDetailPanel" class="order-detail-panel" style="display:none;"></div>
+        </div>
+    </aside>
 
     <!-- 6. WISHLIST DRAWER -->
     <div class="cart-drawer-overlay" id="wishlistOverlay" onclick="window.closeWishlistDrawer()"></div>

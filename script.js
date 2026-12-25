@@ -1070,21 +1070,42 @@ window.startCheckout = (type) => {
 // 7. ORDER TRACKING ENGINE
 // ==========================================================================
 window.openOrderTracking = () => {
-    window.scrollToSection('tracking-section');
+    const overlay = document.getElementById('ordersDrawerOverlay');
+    const drawer = document.getElementById('ordersDrawer');
+    if (overlay) overlay.classList.add('active');
+    if (drawer) drawer.classList.add('active');
+
     if (currentUser && typeof window.lookupOrder === 'function') {
         window.lookupOrder(true);
-        return;
+    } else {
+        const box = document.getElementById('trackingResultBox');
+        if (box && !box.innerHTML.trim()) {
+            box.innerHTML = `<div style="text-align:center; padding:24px 12px; color:#66645e; font-size:0.86rem;">
+                <i class="fas fa-user-circle" style="font-size:2rem; color:#ff5500; margin-bottom:8px; display:block;"></i>
+                <b>Đăng nhập Google</b> để tự động xem toàn bộ đơn hàng của bạn, hoặc nhập SĐT / Mã đơn ở trên.
+            </div>`;
+        }
+        const input = document.getElementById('trackPhoneInput');
+        if (input) setTimeout(() => input.focus(), 250);
     }
-    const input = document.getElementById('trackPhoneInput');
-    if (input) setTimeout(() => input.focus(), 300);
 };
 
-window.updateTrackingStepsUI = (statusText) => {
-    const stepsContainer = document.querySelector('.tracking-steps-preview');
-    if (!stepsContainer) return;
-    const steps = stepsContainer.querySelectorAll('.t-step');
-    const s = (statusText || '').toLowerCase();
+window.closeOrdersDrawer = () => {
+    document.getElementById('ordersDrawerOverlay')?.classList.remove('active');
+    document.getElementById('ordersDrawer')?.classList.remove('active');
+};
 
+window.selectTrackedOrder = (index) => {
+    const orders = window._lastTrackedOrders || [];
+    const o = orders[index];
+    const detailPanel = document.getElementById('orderDetailPanel');
+    if (!o || !detailPanel) return;
+
+    document.querySelectorAll('.tracked-order-item').forEach((el, i) => {
+        el.classList.toggle('selected', i === index);
+    });
+
+    const s = (o.status || '').toLowerCase();
     let activeCount = 1;
     let isCancelled = false;
     if (/giao thành công|hoàn tất|đã giao/.test(s)) activeCount = 4;
@@ -1096,30 +1117,49 @@ window.updateTrackingStepsUI = (statusText) => {
         isCancelled = true;
     }
 
-    steps.forEach((step, idx) => {
-        step.classList.remove('active', 'cancelled');
-        if (isCancelled && idx === 0) {
-            step.classList.add('cancelled');
-        } else if (idx < activeCount) {
-            step.classList.add('active');
-        }
-    });
-};
+    const stepLabels = [
+        { title: 'Tiếp nhận đơn hàng', sub: 'TBOYTECH ghi nhận' },
+        { title: 'Kiểm tra & Đóng gói', sub: 'Dán tem niêm phong QC' },
+        { title: 'Đang giao hàng', sub: 'Hỏa tốc hoặc chuyển phát nhanh' },
+        { title: 'Giao thành công', sub: 'Kích hoạt bảo hành điện tử' }
+    ];
 
-window.selectTrackedOrder = (index) => {
-    const orders = window._lastTrackedOrders || [];
-    const order = orders[index];
-    if (!order) return;
-    document.querySelectorAll('.tracked-order-item').forEach((el, i) => {
-        el.classList.toggle('selected', i === index);
-    });
-    window.updateTrackingStepsUI(order.status);
+    const stepsHtml = stepLabels.map((st, idx) => {
+        const cls = isCancelled && idx === 0 ? 'cancelled' : (idx < activeCount ? 'active' : '');
+        return `<div class="t-step ${cls}"><span class="step-dot">${idx + 1}</span><div class="step-text"><b>${st.title}</b><small>${st.sub}</small></div></div>`;
+    }).join('');
+
+    const totalDisplay = typeof o.total === 'number' ? formatCurrency(o.total) : (o.total || '0₫');
+    detailPanel.style.display = 'block';
+    detailPanel.innerHTML = `
+        <div class="od-header">
+            <div>
+                <small style="color:#66645e;">CHI TIẾT ĐƠN HÀNG</small>
+                <h4 style="font-family:var(--font-mono);">#${o.orderId || 'TB-2026'}</h4>
+            </div>
+            <button class="od-back-btn" onclick="document.getElementById('orderDetailPanel').style.display='none'">
+                <i class="fas fa-times"></i> Đóng chi tiết
+            </button>
+        </div>
+        <div class="od-steps">${stepsHtml}</div>
+        <div class="od-info">
+            <div><span>Trạng thái:</span> <b style="color:${isCancelled ? '#dc2626' : (activeCount === 4 ? '#16a34a' : '#ff5500')};">${o.status || 'Tiếp nhận đơn hàng'}</b></div>
+            ${o.time ? `<div><span>Thời gian đặt:</span> <b>${o.time}</b></div>` : ''}
+            <div><span>Người nhận:</span> <b>${o.customerName || 'Khách hàng'}</b></div>
+            ${o.customerAddress ? `<div><span>Địa chỉ:</span> <b>${o.customerAddress}</b></div>` : ''}
+            <div><span>Tổng tiền:</span> <b style="color:#ff5500; font-family:var(--font-mono);">${totalDisplay}</b></div>
+        </div>
+        ${o.details ? `<div class="od-items"><b>Sản phẩm đã đặt:</b><div style="white-space:pre-line; margin-top:4px;">${o.details}</div></div>` : ''}
+    `;
+    detailPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 };
 
 window.lookupOrder = async (isAuto = false) => {
     const input = document.getElementById('trackPhoneInput');
     const resultBox = document.getElementById('trackingResultBox');
+    const detailPanel = document.getElementById('orderDetailPanel');
     if (!resultBox) return;
+    if (detailPanel) detailPanel.style.display = 'none';
 
     const query = (input ? input.value.trim() : '');
     const email = (currentUser && currentUser.email) ? currentUser.email : '';
@@ -1134,8 +1174,7 @@ window.lookupOrder = async (isAuto = false) => {
     }
     if (isAuto && !email && !query) return;
 
-    resultBox.style.display = 'block';
-    resultBox.innerHTML = `<div style="color:#66645e; font-size:0.88rem;"><i class="fas fa-spinner fa-spin"></i> Đang tải đơn hàng từ hệ thống...</div>`;
+    resultBox.innerHTML = `<div style="color:#66645e; font-size:0.88rem; padding:12px;"><i class="fas fa-spinner fa-spin"></i> Đang tải đơn hàng của bạn...</div>`;
 
     let remoteOrders = null;
     try {
@@ -1150,7 +1189,7 @@ window.lookupOrder = async (isAuto = false) => {
             else if (Array.isArray(parsed)) remoteOrders = parsed;
         }
     } catch (_) {
-        // Fallback sang localStorage nếu Apps Script chưa bật doGet
+        // Fallback sang localStorage
     }
 
     let matches = remoteOrders !== null
@@ -1166,7 +1205,6 @@ window.lookupOrder = async (isAuto = false) => {
             return matchQuery;
         });
 
-    // Nếu đã đăng nhập Google và có nhập từ khóa, chỉ lọc thêm trong các đơn trả về
     if (remoteOrders !== null && email && query) {
         const qLower = query.toLowerCase();
         matches = matches.filter(o =>
@@ -1179,42 +1217,38 @@ window.lookupOrder = async (isAuto = false) => {
     window._lastTrackedOrders = matches;
 
     if (matches.length === 0) {
-        if (isAuto) {
-            resultBox.style.display = 'none';
-            return;
-        }
         resultBox.innerHTML = `
-            <div style="color:#dc2626; font-weight:700;"><i class="fas fa-circle-exclamation"></i> Không tìm thấy đơn hàng nào${query ? ` cho "<b>${query}</b>"` : ''}.</div>
-            <div style="font-size:0.8rem; color:#66645e; margin-top:4px;">Nếu vừa đặt hàng, vui lòng liên hệ hotline <b>0984 215 380</b> để được hỗ trợ kiểm tra tức thì.</div>
+            <div style="padding:16px; background:#faf9f5; border-radius:12px; border:1px solid rgba(24,24,22,0.1);">
+                <div style="color:#dc2626; font-weight:700;"><i class="fas fa-circle-exclamation"></i> Chưa tìm thấy đơn hàng nào${query ? ` cho "<b>${query}</b>"` : ''}.</div>
+                <div style="font-size:0.8rem; color:#66645e; margin-top:4px;">Nếu vừa đặt hàng, vui lòng liên hệ hotline <b>0984 215 380</b> để được hỗ trợ kiểm tra tức thì.</div>
+            </div>
         `;
         return;
     }
 
     resultBox.innerHTML = `
-        <div style="font-size:0.78rem; color:#66645e; margin-bottom:8px;">
-            Tìm thấy <b>${matches.length}</b> đơn hàng${email ? ` của tài khoản <b>${email}</b>` : ''} (bấm vào đơn để xem tiến trình 4 bước bên phải):
+        <div style="font-size:0.78rem; color:#66645e; margin-bottom:10px;">
+            <b>${matches.length}</b> đơn hàng${email ? ` (${email})` : ''} — bấm vào từng đơn để xem chi tiết:
         </div>
     ` + matches.map((o, idx) => {
-        const statusText = o.status || 'Chờ Xử Lý';
-        const isDone = /hoàn tất|đã giao/i.test(statusText);
+        const statusText = o.status || 'Tiếp nhận đơn hàng';
+        const isDone = /giao thành công|hoàn tất|đã giao/i.test(statusText);
         const isCancel = /hủy|hoàn trả|nhập lại/i.test(statusText);
         const statusColor = isCancel ? '#dc2626' : (isDone ? '#16a34a' : '#ff5500');
         const totalDisplay = typeof o.total === 'number' ? formatCurrency(o.total) : (o.total || '0₫');
         return `
-            <div class="tracked-order-item ${idx === 0 ? 'selected' : ''}" onclick="window.selectTrackedOrder(${idx})">
+            <div class="tracked-order-item" onclick="window.selectTrackedOrder(${idx})">
                 <div style="display:flex; justify-content:space-between; align-items:center; font-weight:800; color:#181816; gap:8px;">
-                    <span>Mã ĐH: #${o.orderId || 'TB-2026'}</span>
+                    <span>#${o.orderId || 'TB-2026'}</span>
                     <span style="color:#ff5500; font-family:var(--font-mono);">${totalDisplay}</span>
                 </div>
-                ${o.time ? `<div style="font-size:0.74rem; color:#66645e; margin-top:2px;">Thời gian: ${o.time}</div>` : ''}
-                ${o.details ? `<div style="font-size:0.8rem; color:#181816; margin:6px 0; white-space:pre-line;">${o.details}</div>` : ''}
-                <div style="font-size:0.78rem; color:#66645e; margin:4px 0;">Người nhận: <b>${o.customerName || 'Khách hàng'}</b>${o.customerAddress ? ` - ${o.customerAddress}` : ''}</div>
-                <div style="font-size:0.8rem; color:${statusColor}; font-weight:700; margin-top:4px;"><i class="fas fa-truck-fast"></i> Trạng thái: ${statusText}</div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:0.78rem;">
+                    <span style="color:#66645e;">${o.time || ''}</span>
+                    <span style="color:${statusColor}; font-weight:700;">${statusText} <i class="fas fa-chevron-right" style="font-size:0.7rem;"></i></span>
+                </div>
             </div>
         `;
     }).join('');
-
-    window.selectTrackedOrder(0);
 };
 
 // ==========================================================================

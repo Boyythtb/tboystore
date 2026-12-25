@@ -1002,3 +1002,102 @@ body::before {
     padding: 12px !important;
     margin-top: 14px !important;
 }
+
+/* 14. HEADER MY ORDERS BUTTON & SLIDE-OVER ORDER DETAIL DRAWER */
+.orders-btn-pill {
+    background: var(--studio-white) !important;
+    color: var(--studio-ink) !important;
+    border: 1px solid var(--studio-border-mid) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 0 #dad6cd, 0 4px 10px rgba(24, 24, 22, 0.05) !important;
+    transition: transform 0.18s var(--spring-bounce), box-shadow 0.18s ease !important;
+}
+
+.orders-btn-pill:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 5px 0 #dad6cd, 0 8px 16px rgba(24, 24, 22, 0.08) !important;
+}
+
+.orders-btn-pill:active {
+    transform: translateY(2px) !important;
+    box-shadow: 0 1px 0 #dad6cd !important;
+}
+
+.orders-drawer-search {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--studio-border-soft);
+    background: var(--studio-white);
+}
+
+.orders-drawer-search input {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--studio-border-mid);
+    background: var(--studio-paper);
+    color: var(--studio-ink);
+    font-size: 0.88rem;
+}
+
+.orders-drawer-body {
+    padding: 16px 20px !important;
+}
+
+.order-detail-panel {
+    margin-top: 16px;
+    padding: 16px;
+    background: var(--studio-white);
+    border: 1.5px solid var(--studio-orange);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(255, 85, 0, 0.1);
+}
+
+.od-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--studio-border-soft);
+}
+
+.od-back-btn {
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--studio-bg);
+    color: var(--studio-ink);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.od-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.od-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--studio-muted);
+    padding: 10px 12px;
+    background: var(--studio-paper);
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.od-info span {
+    display: inline-block;
+    min-width: 96px;
+}
+
+.od-items {
+    font-size: 0.82rem;
+    color: var(--studio-ink);
+    padding: 10px 12px;
+    background: var(--studio-bg);
+    border-radius: 10px;
+}
