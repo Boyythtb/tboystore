@@ -1768,6 +1768,21 @@ window.signInWithGoogle = async () => {
         window.closeUserAuthModal();
         window.updateUserAuthUI();
         window.showToast(`Xin chào ${currentUser.displayName || 'bạn'}!`);
+
+        // Gửi thông tin đăng nhập lên Google Sheet Apps Script (không chặn luồng UI nếu lỗi)
+        try {
+            fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    action: 'userLogin',
+                    uid: currentUser.uid,
+                    displayName: currentUser.displayName || '',
+                    email: currentUser.email || '',
+                    loginAt: new Date().toISOString()
+                })
+            }).catch(() => {});
+        } catch (e) {}
     } catch (err) {
         console.warn('Google Sign-In error:', err);
         window.showToast('Đăng nhập chưa hoàn tất hoặc bị hủy!', 'warning');

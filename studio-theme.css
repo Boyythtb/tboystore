@@ -686,9 +686,91 @@ body::before {
 }
 
 .admin-auth-dialog {
+    position: relative !important;
+    width: 420px !important;
+    max-width: 92vw !important;
+    padding: 34px 28px 28px !important;
+    border-radius: 20px !important;
     background: var(--studio-white) !important;
     border: 1px solid var(--studio-border-mid) !important;
     box-shadow: 0 24px 60px rgba(24, 24, 22, 0.2) !important;
+}
+
+.admin-auth-dialog .modal-close-icon {
+    position: absolute !important;
+    top: 14px !important;
+    right: 14px !important;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+    background: var(--studio-bg) !important;
+    color: var(--studio-ink) !important;
+    border: 1px solid var(--studio-border-soft) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 5 !important;
+}
+
+.admin-auth-dialog .modal-close-icon:hover {
+    background: #fee2e2 !important;
+    color: #dc2626 !important;
+}
+
+.user-auth-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 auto 14px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 85, 0, 0.1);
+    color: var(--studio-orange);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.user-auth-dialog {
+    text-align: center;
+}
+
+.user-auth-dialog .admin-auth-header h3 {
+    font-size: 1.25rem !important;
+    margin-bottom: 6px !important;
+}
+
+.user-auth-dialog .admin-auth-header p {
+    font-size: 0.88rem !important;
+    color: var(--studio-muted) !important;
+    line-height: 1.5 !important;
+    margin-bottom: 0 !important;
+}
+
+.user-auth-perks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 18px 0 22px;
+}
+
+.user-auth-perks span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--studio-paper);
+    border: 1px solid var(--studio-border-soft);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--studio-ink);
+}
+
+.user-auth-perks span i {
+    color: #16a34a;
 }
 
 .admin-auth-form .form-group {

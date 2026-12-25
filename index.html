@@ -814,13 +814,19 @@
     </div>
 
     <!-- 8B. USER GOOGLE LOGIN MODAL -->
-    <div class="modal-backdrop" id="userAuthBackdrop">
+    <div class="modal-backdrop" id="userAuthBackdrop" onclick="if(event.target===this) window.closeUserAuthModal()">
         <div class="admin-auth-dialog user-auth-dialog">
-            <button class="modal-close-icon" onclick="window.closeUserAuthModal()"><i class="fas fa-times"></i></button>
+            <button class="modal-close-icon" onclick="window.closeUserAuthModal()" aria-label="Đóng"><i class="fas fa-times"></i></button>
+            <div class="user-auth-badge"><i class="fas fa-bolt"></i> TBOYTECH MEMBER</div>
             <div class="admin-auth-header">
-                <div class="auth-icon-circle user-auth-icon"><i class="fas fa-user-check"></i></div>
+                <div class="auth-icon-circle user-auth-icon"><i class="fas fa-user-shield"></i></div>
                 <h3>ĐĂNG NHẬP TÀI KHOẢN</h3>
-                <p>Đăng nhập nhanh bằng Google để lưu thông tin và tự động điền khi đặt hàng.</p>
+                <p>Đồng bộ giỏ hàng, lưu sản phẩm yêu thích và tự động điền thông tin khi đặt hàng.</p>
+            </div>
+            <div class="user-auth-perks">
+                <span><i class="fas fa-check"></i> Lưu giỏ hàng</span>
+                <span><i class="fas fa-check"></i> Điền form nhanh</span>
+                <span><i class="fas fa-check"></i> Bảo mật Google</span>
             </div>
             <div class="admin-auth-form">
                 <button class="btn-google-signin w-100" onclick="window.signInWithGoogle()">
