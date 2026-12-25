@@ -963,3 +963,31 @@ body::before {
     transform: translateY(2px);
     box-shadow: 0 1px 0 #d5d1c8;
 }
+
+/* 12. TRACKED ORDER CARD SELECTION & 4-STEP PROGRESS */
+.tracked-order-item {
+    background: var(--studio-paper);
+    border: 1.5px solid var(--studio-border-soft);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease;
+}
+
+.tracked-order-item:hover {
+    border-color: rgba(255, 85, 0, 0.45);
+    transform: translateY(-1px);
+}
+
+.tracked-order-item.selected {
+    background: #ffffff;
+    border-color: var(--studio-orange);
+    box-shadow: 0 4px 14px rgba(255, 85, 0, 0.14);
+}
+
+.t-step.cancelled .step-dot {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+    border-color: #dc2626 !important;
+}

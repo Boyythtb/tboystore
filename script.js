@@ -1081,6 +1081,42 @@ window.openOrderTracking = () => {
     if (input) setTimeout(() => input.focus(), 300);
 };
 
+window.updateTrackingStepsUI = (statusText) => {
+    const stepsContainer = document.querySelector('.tracking-steps-preview');
+    if (!stepsContainer) return;
+    const steps = stepsContainer.querySelectorAll('.t-step');
+    const s = (statusText || '').toLowerCase();
+
+    let activeCount = 1;
+    let isCancelled = false;
+    if (/hoàn tất|đã giao|thành công/.test(s)) activeCount = 4;
+    else if (/đang giao|vận chuyển/.test(s)) activeCount = 3;
+    else if (/chờ xử lý|đóng gói/.test(s)) activeCount = 2;
+    else if (/hủy|hoàn trả|nhập lại/.test(s)) {
+        activeCount = 0;
+        isCancelled = true;
+    }
+
+    steps.forEach((step, idx) => {
+        step.classList.remove('active', 'cancelled');
+        if (isCancelled && idx === 0) {
+            step.classList.add('cancelled');
+        } else if (idx < activeCount) {
+            step.classList.add('active');
+        }
+    });
+};
+
+window.selectTrackedOrder = (index) => {
+    const orders = window._lastTrackedOrders || [];
+    const order = orders[index];
+    if (!order) return;
+    document.querySelectorAll('.tracked-order-item').forEach((el, i) => {
+        el.classList.toggle('selected', i === index);
+    });
+    window.updateTrackingStepsUI(order.status);
+};
+
 window.lookupOrder = async (isAuto = false) => {
     const input = document.getElementById('trackPhoneInput');
     const resultBox = document.getElementById('trackingResultBox');
@@ -1118,7 +1154,7 @@ window.lookupOrder = async (isAuto = false) => {
         // Fallback sang localStorage nếu Apps Script chưa bật doGet
     }
 
-    const matches = remoteOrders !== null
+    let matches = remoteOrders !== null
         ? remoteOrders
         : orderHistory.filter(o => {
             const matchEmail = email && o.customerEmail && o.customerEmail.toLowerCase() === email.toLowerCase();
@@ -1127,8 +1163,21 @@ window.lookupOrder = async (isAuto = false) => {
                 (o.phone && o.phone.includes(query)) ||
                 (o.orderId && o.orderId.toLowerCase().includes(query.toLowerCase()))
             );
-            return query ? matchQuery : matchEmail;
+            if (email) return query ? (matchEmail && matchQuery) : matchEmail;
+            return matchQuery;
         });
+
+    // Nếu đã đăng nhập Google và có nhập từ khóa, chỉ lọc thêm trong các đơn trả về
+    if (remoteOrders !== null && email && query) {
+        const qLower = query.toLowerCase();
+        matches = matches.filter(o =>
+            (o.orderId && o.orderId.toLowerCase().includes(qLower)) ||
+            (o.details && o.details.toLowerCase().includes(qLower)) ||
+            (o.customerName && o.customerName.toLowerCase().includes(qLower))
+        );
+    }
+
+    window._lastTrackedOrders = matches;
 
     if (matches.length === 0) {
         if (isAuto) {
@@ -1142,14 +1191,18 @@ window.lookupOrder = async (isAuto = false) => {
         return;
     }
 
-    resultBox.innerHTML = matches.map(o => {
-        const statusText = o.status || 'Đang đóng gói & chuẩn bị vận chuyển';
+    resultBox.innerHTML = `
+        <div style="font-size:0.78rem; color:#66645e; margin-bottom:8px;">
+            Tìm thấy <b>${matches.length}</b> đơn hàng${email ? ` của tài khoản <b>${email}</b>` : ''} (bấm vào đơn để xem tiến trình 4 bước bên phải):
+        </div>
+    ` + matches.map((o, idx) => {
+        const statusText = o.status || 'Chờ Xử Lý';
         const isDone = /hoàn tất|đã giao/i.test(statusText);
-        const isCancel = /hủy|hoàn trả/i.test(statusText);
+        const isCancel = /hủy|hoàn trả|nhập lại/i.test(statusText);
         const statusColor = isCancel ? '#dc2626' : (isDone ? '#16a34a' : '#ff5500');
         const totalDisplay = typeof o.total === 'number' ? formatCurrency(o.total) : (o.total || '0₫');
         return `
-            <div style="background:#faf9f5; border:1px solid rgba(24,24,22,0.12); border-radius:12px; padding:12px 14px; margin-bottom:10px;">
+            <div class="tracked-order-item ${idx === 0 ? 'selected' : ''}" onclick="window.selectTrackedOrder(${idx})">
                 <div style="display:flex; justify-content:space-between; align-items:center; font-weight:800; color:#181816; gap:8px;">
                     <span>Mã ĐH: #${o.orderId || 'TB-2026'}</span>
                     <span style="color:#ff5500; font-family:var(--font-mono);">${totalDisplay}</span>
@@ -1161,6 +1214,8 @@ window.lookupOrder = async (isAuto = false) => {
             </div>
         `;
     }).join('');
+
+    window.selectTrackedOrder(0);
 };
 
 // ==========================================================================
