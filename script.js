@@ -70,21 +70,47 @@ const categoryIcons = {
     "Thiết Bị Mạng": "fa-wifi"
 };
 
-// Safe Product Image Resolver (Prioritize local high-res asset, fallback to remote)
+// Safe Product Image Resolver (Prioritize valid local asset, fallback to remote URL or banner)
+const BROKEN_LOCAL_IDS = new Set(['1003', '2003', '4001', '5001', '6003', '9002']);
+const PNG_LOCAL_IDS = new Set(['4004']);
+const ENABLE_SHEET_GET = false; // Bật true khi Apps Script đã có hàm doGet trả JSON sản phẩm
+
 function getProductImage(p) {
     if (!p) return 'assets/images/banners/hero-pc.jpg';
-    const localPng = `assets/images/products/${p.id}.png`;
-    const localJpg = `assets/images/products/${p.id}.jpg`;
-    
-    // Return local image or remote URL
+    const idStr = String(p.id);
+    if (PNG_LOCAL_IDS.has(idStr)) return `assets/images/products/${idStr}.png`;
+    if (p.img && p.img.startsWith('http') && BROKEN_LOCAL_IDS.has(idStr)) {
+        return p.img;
+    }
     if (p.img && p.img.startsWith('assets/')) return p.img;
-    return localJpg;
+    if (BROKEN_LOCAL_IDS.has(idStr)) {
+        return p.img || 'assets/images/banners/hero-pc.jpg';
+    }
+    return `assets/images/products/${idStr}.jpg`;
 }
 
 // ==========================================================================
-// 1. DATA SYNCHRONIZATION (Firebase Realtime Database)
+// 1. DATA SYNCHRONIZATION (Firebase Realtime Database + Google Sheet Hook)
 // ==========================================================================
 const productsRef = ref(db, 'products');
+
+async function syncFromGoogleSheet() {
+    if (!ENABLE_SHEET_GET) return;
+    try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=getProducts`, { method: 'GET' });
+        const text = await res.text();
+        if (!text.trim().startsWith('[') && !text.trim().startsWith('{')) return;
+        const parsed = JSON.parse(text);
+        const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.products) ? parsed.products : null);
+        if (list && list.length > 0) {
+            products = list;
+            localStorage.setItem('tboy_cached_products', JSON.stringify(products));
+            initApp();
+        }
+    } catch (e) {
+        // Apps Script chưa bật doGet hoặc offline -> dùng Firebase Realtime DB
+    }
+}
 
 onValue(productsRef, (snapshot) => {
     const data = snapshot.val();
@@ -95,9 +121,11 @@ onValue(productsRef, (snapshot) => {
     } else {
         fallbackToCache();
     }
+    syncFromGoogleSheet();
 }, (error) => {
     console.warn("Lỗi kết nối Firebase Realtime Database:", error);
     fallbackToCache();
+    syncFromGoogleSheet();
 });
 
 function fallbackToCache() {
@@ -128,12 +156,17 @@ function initApp() {
 function renderCategoryPills() {
     const pillsContainer = document.getElementById('categoryPills');
     const mobileCatList = document.getElementById('mobileCategoriesList');
+    const dropdown = document.getElementById('allCatsDropdown');
     if (!pillsContainer) return;
 
     pillsContainer.innerHTML = '';
     if (mobileCatList) mobileCatList.innerHTML = '';
+    if (dropdown) dropdown.innerHTML = '';
 
     const types = [...new Set(products.map(p => p.type))].filter(Boolean);
+    const sortedTypes = [...types].sort((a, b) => {
+        return products.filter(p => p.type === b).length - products.filter(p => p.type === a).length;
+    });
 
     // "All" Pill
     const allPill = document.createElement('a');
@@ -143,12 +176,12 @@ function renderCategoryPills() {
     allPill.onclick = () => window.filterByCategory('all');
     pillsContainer.appendChild(allPill);
 
-    types.forEach(type => {
+    // Thanh ngang chỉ hiện tối đa 5 danh mục nổi bật để không bị tràn/cắt chữ
+    sortedTypes.slice(0, 5).forEach(type => {
         const iconClass = categoryIcons[type] || 'fa-tag';
         const count = products.filter(p => p.type === type).length;
         const safeId = createSafeId(type);
 
-        // Header pill
         const pill = document.createElement('a');
         pill.href = `#sec-${safeId}`;
         pill.className = 'cat-pill';
@@ -158,8 +191,36 @@ function renderCategoryPills() {
             window.scrollToSection(`sec-${safeId}`);
         };
         pillsContainer.appendChild(pill);
+    });
 
-        // Mobile drawer item
+    // Đổ đầy đủ toàn bộ danh mục vào Mega Dropdown ("TẤT CẢ DANH MỤC") và Mobile Drawer
+    if (dropdown) {
+        const allItem = document.createElement('button');
+        allItem.className = 'all-cats-item';
+        allItem.innerHTML = `<i class="fas fa-th-large"></i><span>Tất cả sản phẩm</span><b>${products.length}</b>`;
+        allItem.onclick = () => {
+            window.filterByCategory('all');
+            dropdown.classList.remove('open');
+        };
+        dropdown.appendChild(allItem);
+    }
+
+    sortedTypes.forEach(type => {
+        const iconClass = categoryIcons[type] || 'fa-tag';
+        const count = products.filter(p => p.type === type).length;
+        const safeId = createSafeId(type);
+
+        if (dropdown) {
+            const item = document.createElement('button');
+            item.className = 'all-cats-item';
+            item.innerHTML = `<i class="fas ${iconClass}"></i><span>${type}</span><b>${count}</b>`;
+            item.onclick = () => {
+                dropdown.classList.remove('open');
+                window.scrollToSection(`sec-${safeId}`);
+            };
+            dropdown.appendChild(item);
+        }
+
         if (mobileCatList) {
             const mLink = document.createElement('a');
             mLink.href = `#sec-${safeId}`;
@@ -1536,9 +1597,25 @@ window.toggleMobileSearchModal = () => {
     }
 };
 
-window.toggleAllCategoriesDropdown = () => {
-    window.scrollToSection('dynamic-sections');
+window.toggleAllCategoriesDropdown = (e) => {
+    if (e) e.stopPropagation();
+    const dropdown = document.getElementById('allCatsDropdown');
+    if (dropdown) {
+        dropdown.classList.toggle('open');
+    } else {
+        window.scrollToSection('dynamic-sections');
+    }
 };
+
+document.addEventListener('click', (e) => {
+    const dropdown = document.getElementById('allCatsDropdown');
+    const btn = document.getElementById('allCatsBtn');
+    if (dropdown && dropdown.classList.contains('open')) {
+        if (!dropdown.contains(e.target) && (!btn || !btn.contains(e.target))) {
+            dropdown.classList.remove('open');
+        }
+    }
+});
 
 // Toast Notifications
 window.showToast = (msg, type = "success") => {
@@ -1558,14 +1635,75 @@ window.showToast = (msg, type = "success") => {
     }, 3200);
 };
 
-// Sticky Header & Back to top visibility
+// Sticky Header & Back to top visibility (passive + rAF throttled)
+let scrollTicking = false;
 window.addEventListener('scroll', () => {
-    const header = document.getElementById('main-header');
-    const backTop = document.getElementById('btnBackToTop');
-    if (header) {
-        header.classList.toggle('scrolled', window.scrollY > 40);
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const header = document.getElementById('main-header');
+        const backTop = document.getElementById('btnBackToTop');
+        if (header) header.classList.toggle('scrolled', y > 40);
+        if (backTop) backTop.style.display = y > 400 ? 'flex' : 'none';
+        scrollTicking = false;
+    });
+}, { passive: true });
+
+// Tactile Mechanical Click Sound & Haptic Feedback (Tech Studio Edition)
+(function initStudioTactileFeedback() {
+    let audioCtx = null;
+    function playMechanicalClick() {
+        try {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                audioCtx = new AudioCtx();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.018);
+            gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.018);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.02);
+        } catch (e) {
+            // Bỏ qua nếu trình duyệt không hỗ trợ hoặc chặn AudioContext
+        }
     }
-    if (backTop) {
-        backTop.style.display = window.scrollY > 400 ? 'flex' : 'none';
+
+    document.addEventListener('click', (event) => {
+        const btn = event.target.closest('button, .btn-primary-glow, .btn-secondary-glass, .btn-card-add, .cart-btn-pill, .wishlist-btn, .filter-pill');
+        if (!btn || btn.classList.contains('disabled')) return;
+        playMechanicalClick();
+        if (navigator.vibrate) {
+            try { navigator.vibrate(8); } catch (e) {}
+        }
+    }, { passive: true });
+})();
+
+// Admin Access via URL only (?admin, ?admin=1, #admin, or /admin)
+(function initAdminUrlAccess() {
+    function checkAdminUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const path = window.location.pathname.toLowerCase();
+        const hash = window.location.hash.toLowerCase();
+        if (params.has('admin') || hash === '#admin' || path.endsWith('/admin') || path.endsWith('/admin/')) {
+            setTimeout(() => {
+                if (typeof window.openAdminAuthModal === 'function') {
+                    window.openAdminAuthModal();
+                }
+            }, 300);
+        }
     }
-});
+
+    document.addEventListener('DOMContentLoaded', checkAdminUrl);
+    window.addEventListener('hashchange', checkAdminUrl);
+})();

@@ -29,6 +29,8 @@
     
     <!-- Main Style -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="studio-theme.css">
+    <meta name="theme-color" content="#f2f0ea">
 </head>
 
 <body id="body">
@@ -44,8 +46,6 @@
                 <a href="tel:0984215380"><i class="fas fa-headset"></i> Hotline: 0984 215 380</a>
                 <span class="divider-dot">•</span>
                 <a href="#tracking-section" onclick="window.openOrderTracking()"><i class="fas fa-truck-fast"></i> Tra cứu đơn hàng</a>
-                <span class="divider-dot">•</span>
-                <button class="btn-admin-pill" onclick="window.openAdminAuthModal()"><i class="fas fa-lock"></i> Quản trị</button>
             </div>
         </div>
     </div>
@@ -124,11 +124,12 @@
         <!-- Category Mega Nav Bar -->
         <nav class="category-nav-bar" id="categoryNavBar">
             <div class="container nav-bar-inner">
-                <button class="all-cats-btn" onclick="window.toggleAllCategoriesDropdown()">
+                <button class="all-cats-btn" id="allCatsBtn" onclick="window.toggleAllCategoriesDropdown(event)">
                     <i class="fas fa-layer-group"></i>
                     <span>TẤT CẢ DANH MỤC</span>
                     <i class="fas fa-chevron-down ml-auto"></i>
                 </button>
+                <div class="all-cats-dropdown" id="allCatsDropdown"></div>
                 <div class="category-pills-scroll" id="categoryPills">
                     <!-- Dynamic Category Pills from DB -->
                 </div>
@@ -155,7 +156,6 @@
                 <a href="tel:0984215380" class="drawer-link"><i class="fas fa-phone-alt"></i> Hotline: 0984 215 380</a>
                 <a href="https://zalo.me/0984215380" target="_blank" class="drawer-link"><i class="fas fa-comment-dots"></i> Chat Zalo trực tiếp</a>
                 <a href="#tracking-section" onclick="window.openOrderTracking(); window.toggleMenu();" class="drawer-link"><i class="fas fa-truck"></i> Tra cứu đơn hàng</a>
-                <button class="drawer-link btn-admin-trigger" onclick="window.openAdminAuthModal(); window.toggleMenu();"><i class="fas fa-shield-halved"></i> Quản trị cửa hàng</button>
             </div>
         </div>
     </div>
@@ -224,7 +224,7 @@
                             <span class="view-link">Xem chi tiết <i class="fas fa-chevron-right"></i></span>
                         </div>
                         <div class="side-card-thumb">
-                            <img src="assets/images/products/4001.jpg" alt="Laptop Gaming" loading="lazy">
+                            <img src="assets/images/products/4002.jpg" alt="Laptop Gaming" loading="lazy">
                         </div>
                     </div>
 
@@ -497,21 +497,7 @@
                         <span class="pay-tag"><i class="fas fa-percent"></i> Trả góp 0%</span>
                     </div>
 
-                    <div class="admin-quick-access">
-                        <button class="btn-admin-access" onclick="window.openAdminAuthModal()">
-                            <i class="fas fa-shield-halved"></i>
-                            <span>Bảng Quản Trị Cửa Hàng (Admin)</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <div class="container footer-bottom-inner">
-                <p>&copy; 2026 <b>TBOYTECH</b> - Bản quyền thuộc về TboyStudio. All rights reserved.</p>
-                <div class="bottom-links">
-                    <span>Designed with Modern Aesthetic & Liquid Glass</span>
+                    <!-- Lối vào quản trị qua đường dẫn URL (?admin / #admin / /admin) -->
                 </div>
             </div>
         </div>
@@ -989,9 +975,9 @@
             <i class="fas fa-truck-fast"></i>
             <span>Tra cứu</span>
         </a>
-        <a href="javascript:void(0)" class="b-nav-item" onclick="window.openAdminAuthModal()">
-            <i class="fas fa-user-shield"></i>
-            <span>Quản trị</span>
+        <a href="javascript:void(0)" class="b-nav-item" onclick="window.openWishlistDrawer()">
+            <i class="far fa-heart"></i>
+            <span>Yêu thích</span>
         </a>
     </nav>
 
