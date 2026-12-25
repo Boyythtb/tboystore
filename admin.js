@@ -18,13 +18,7 @@ const ORDER_STATUSES = [
     "Kiểm tra & Đóng gói",
     "Đang giao hàng",
     "Giao thành công",
-    "Hủy",
-    "Hoàn trả",
-    "Chờ Zalo",
-    "Chờ Xử Lý",
-    "Hoàn tất",
-    "Đã Hủy",
-    "Đã Nhập Lại"
+    "Đã hủy"
 ];
 
 const app = initializeApp(firebaseConfig);
@@ -35,7 +29,6 @@ let customersList = [];
 let productsList = [];
 let activeOrderFilter = "all";
 
-// Parse chuẩn số tiền VNĐ (xử lý cả số 11400000 lẫn chuỗi "11.400.000 ₫")
 function parseVND(val) {
     if (typeof val === "number") return Number.isFinite(val) ? val : 0;
     const raw = String(val || "0").trim();
@@ -98,8 +91,8 @@ window.switchAdminTab = (tab, btn) => {
     document.getElementById(`panel-${tab}`)?.classList.add("active");
 
     const titles = {
-        orders: ["QUẢN LÝ ĐƠN HÀNG", "Cập nhật trạng thái 1 chạm — đồng bộ trực tiếp Google Sheet & tồn kho Firebase"],
-        customers: ["KHÁCH HÀNG CRM", "Theo dõi khách quen, tổng chi tiêu và lịch sử mua hàng"],
+        orders: ["QUẢN LÝ ĐƠN HÀNG", "5 trạng thái chuẩn — đổi trạng thái 1 chạm đồng bộ thẳng Google Sheet"],
+        customers: ["KHÁCH HÀNG CRM", "Thông tin SĐT, Email, Hạng thành viên & Tổng chi tiêu thực tế"],
         products: ["KHO SẢN PHẨM", "Chỉnh giá & tồn kho đồng bộ 2 chiều với Google Sheet và Firebase"]
     };
     const [t, sub] = titles[tab] || titles.orders;
@@ -143,7 +136,7 @@ window.refreshAllData = async () => {
         showToast("Đã đồng bộ dữ liệu mới nhất!");
     } catch (e) {
         console.warn(e);
-        document.getElementById("ordersTableBody").innerHTML = `<tr><td colspan="5" class="empty-cell">Chưa kết nối được Apps Script (kiểm tra lại bản triển khai doGet).</td></tr>`;
+        document.getElementById("ordersTableBody").innerHTML = `<tr><td colspan="5" class="empty-cell">Chưa kết nối được Apps Script.</td></tr>`;
         document.getElementById("customersTableBody").innerHTML = `<tr><td colspan="5" class="empty-cell">Chưa kết nối được dữ liệu khách hàng.</td></tr>`;
     }
 };
@@ -180,17 +173,17 @@ window.renderOrdersTable = () => {
     const filtered = ordersList.filter((o) => {
         const grp = getOrderStepGroup(o.status);
         const matchStatus = activeOrderFilter === "all" || grp === activeOrderFilter;
-        const hay = `${o.orderId} ${o.customerName} ${o.authAccount} ${o.customerAddress} ${o.details} ${o.note || ""}`.toLowerCase();
+        const hay = `${o.orderId} ${o.customerName} ${o.phone} ${o.email} ${o.customerAddress} ${o.details} ${o.note || ""}`.toLowerCase();
         return matchStatus && (!kw || hay.includes(kw));
     });
 
     if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="empty-cell">Không có đơn hàng phù hợp.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-cell">Chưa có đơn hàng nào.</td></tr>`;
         return;
     }
 
     tbody.innerHTML = filtered.map((o) => {
-        const st = o.status || "Kiểm tra & Đóng gói";
+        const st = ORDER_STATUSES.includes(o.status) ? o.status : "Tiếp nhận đơn hàng";
         const grp = getOrderStepGroup(st);
         const cls = grp === "step4" ? "st-ok" : (grp === "cancel" ? "st-bad" : "st-warn");
         const opts = ORDER_STATUSES.map((opt) => `<option value="${opt}" ${opt === st ? "selected" : ""}>${opt}</option>`).join("");
@@ -202,12 +195,13 @@ window.renderOrdersTable = () => {
                 </td>
                 <td>
                     <b>${o.customerName || "Khách hàng"}</b><br>
-                    <small style="color:var(--muted);">${o.authAccount || ""}</small><br>
-                    <small>${o.customerAddress || ""}</small>
+                    <small style="font-family:var(--font-mono);">${o.phone || ""}</small>
+                    ${o.email ? `<br><small style="color:var(--muted);">${o.email}</small>` : ""}
+                    <br><small>${o.customerAddress || ""}</small>
                 </td>
                 <td style="font-size:0.82rem;">
                     <div style="white-space:pre-line;">${o.details || ""}</div>
-                    ${o.note && o.note !== "Trống" ? `<small style="color:var(--muted); display:block; margin-top:4px;"><i class="fas fa-note-sticky"></i> ${o.note}</small>` : ""}
+                    ${o.note ? `<small style="color:var(--muted); display:block; margin-top:4px;"><i class="fas fa-note-sticky"></i> ${o.note}</small>` : ""}
                 </td>
                 <td><b style="color:var(--orange); font-family:var(--font-mono);">${fmtVND(o.total)}</b></td>
                 <td>
@@ -246,7 +240,7 @@ window.renderCustomersTable = () => {
     const tbody = document.getElementById("customersTableBody");
     if (!tbody) return;
     const kw = (document.getElementById("customerSearchInput")?.value || "").toLowerCase().trim();
-    const filtered = customersList.filter((c) => `${c.authAccount} ${c.history}`.toLowerCase().includes(kw));
+    const filtered = customersList.filter((c) => `${c.phone} ${c.name} ${c.email} ${c.tier}`.toLowerCase().includes(kw));
 
     if (filtered.length === 0) {
         tbody.innerHTML = `<tr><td colspan="5" class="empty-cell">Chưa có dữ liệu khách hàng.</td></tr>`;
@@ -255,14 +249,17 @@ window.renderCustomersTable = () => {
 
     tbody.innerHTML = filtered.map((c) => {
         const count = Number(c.orderCount) || 1;
-        const tag = count >= 3 ? "VIP" : (count === 2 ? "Khách Quen" : "Khách Mới");
+        const tag = c.tier || (count >= 3 ? "VIP" : (count === 2 ? "Khách quen" : "Thành viên mới"));
         return `
             <tr>
-                <td><b>${c.authAccount || ""}</b></td>
+                <td><b style="font-family:var(--font-mono);">${c.phone || ""}</b></td>
+                <td>
+                    <b>${c.name || "Khách hàng"}</b><br>
+                    <small style="color:var(--muted);">${c.email || "Chưa liên kết Google"}</small>
+                </td>
                 <td><span class="tag-pill">${tag}</span></td>
                 <td><b style="font-family:var(--font-mono);">${count}</b></td>
                 <td><b style="color:var(--orange); font-family:var(--font-mono);">${fmtVND(c.totalSpent)}</b></td>
-                <td style="font-family:var(--font-mono); font-size:0.78rem; color:var(--muted);">${c.history || ""}</td>
             </tr>
         `;
     }).join("");
@@ -292,7 +289,6 @@ window.renderProductsTable = () => {
 
 window.updateProductField = async (id, field, val) => {
     const numVal = Number(val) || 0;
-    // Cập nhật 2 chiều: vừa Firebase vừa Google Sheet (Products)
     try {
         await update(ref(db, `products/${id}`), { [field]: numVal }).catch(() => {});
         await fetch(APPS_SCRIPT_URL, {

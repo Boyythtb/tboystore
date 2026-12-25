@@ -933,17 +933,15 @@ window.processSubmitOrder = async () => {
     const finalAmount = Math.max(0, subtotal - discount);
     const orderCode = `TB${Date.now().toString().slice(-6)}`;
 
-    const authAccountLabel = currentUser && currentUser.email
-        ? `${phone} - Tên: ${name} (Google: ${currentUser.email})`
-        : phone;
+    const userEmail = (currentUser && currentUser.email) ? currentUser.email : email;
     const cartSnapshot = cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty }));
     const orderPayload = {
         orderId: orderCode,
         customerName: name,
-        phone: authAccountLabel,
+        phone: phone,
         customerPhone: phone,
         customerAddress: address,
-        customerEmail: email,
+        customerEmail: userEmail,
         customerNote: note || (selectedPayMethod === 'vietqr' ? 'Thanh toán VietQR' : 'Thanh toán COD'),
         orderType: "direct",
         paymentMethod: selectedPayMethod,
