@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://tboystore.pages.dev/sitemap.xml
+
+# TBOYTECH Studio - Boyythtb/tboystore
