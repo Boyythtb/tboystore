@@ -1073,41 +1073,94 @@ window.startCheckout = (type) => {
 // ==========================================================================
 window.openOrderTracking = () => {
     window.scrollToSection('tracking-section');
+    if (currentUser && typeof window.lookupOrder === 'function') {
+        window.lookupOrder(true);
+        return;
+    }
     const input = document.getElementById('trackPhoneInput');
     if (input) setTimeout(() => input.focus(), 300);
 };
 
-window.lookupOrder = () => {
+window.lookupOrder = async (isAuto = false) => {
     const input = document.getElementById('trackPhoneInput');
     const resultBox = document.getElementById('trackingResultBox');
-    if (!input || !resultBox) return;
+    if (!resultBox) return;
 
-    const phone = input.value.trim();
-    if (!phone || phone.length < 10) {
-        window.showToast("Vui lòng nhập số điện thoại hợp lệ!", "warning");
+    const query = (input ? input.value.trim() : '');
+    const email = (currentUser && currentUser.email) ? currentUser.email : '';
+
+    if (!isAuto && !query && !email) {
+        window.showToast("Vui lòng nhập SĐT / Mã đơn hoặc đăng nhập Google!", "warning");
+        return;
+    }
+    if (!isAuto && query && query.length < 6 && !email) {
+        window.showToast("Vui lòng nhập SĐT hoặc Mã đơn hợp lệ!", "warning");
+        return;
+    }
+    if (isAuto && !email && !query) return;
+
+    resultBox.style.display = 'block';
+    resultBox.innerHTML = `<div style="color:#66645e; font-size:0.88rem;"><i class="fas fa-spinner fa-spin"></i> Đang tải đơn hàng từ hệ thống...</div>`;
+
+    let remoteOrders = null;
+    try {
+        const params = new URLSearchParams({ action: 'trackOrder' });
+        if (email) params.set('email', email);
+        if (query) params.set('phone', query);
+        const res = await fetch(`${APPS_SCRIPT_URL}?${params.toString()}`, { method: 'GET' });
+        const text = await res.text();
+        if (text.trim().startsWith('{') || text.trim().startsWith('[')) {
+            const parsed = JSON.parse(text);
+            if (Array.isArray(parsed.orders)) remoteOrders = parsed.orders;
+            else if (Array.isArray(parsed)) remoteOrders = parsed;
+        }
+    } catch (_) {
+        // Fallback sang localStorage nếu Apps Script chưa bật doGet
+    }
+
+    const matches = remoteOrders !== null
+        ? remoteOrders
+        : orderHistory.filter(o => {
+            const matchEmail = email && o.customerEmail && o.customerEmail.toLowerCase() === email.toLowerCase();
+            const matchQuery = query && (
+                (o.customerPhone && o.customerPhone.includes(query)) ||
+                (o.phone && o.phone.includes(query)) ||
+                (o.orderId && o.orderId.toLowerCase().includes(query.toLowerCase()))
+            );
+            return query ? matchQuery : matchEmail;
+        });
+
+    if (matches.length === 0) {
+        if (isAuto) {
+            resultBox.style.display = 'none';
+            return;
+        }
+        resultBox.innerHTML = `
+            <div style="color:#dc2626; font-weight:700;"><i class="fas fa-circle-exclamation"></i> Không tìm thấy đơn hàng nào${query ? ` cho "<b>${query}</b>"` : ''}.</div>
+            <div style="font-size:0.8rem; color:#66645e; margin-top:4px;">Nếu vừa đặt hàng, vui lòng liên hệ hotline <b>0984 215 380</b> để được hỗ trợ kiểm tra tức thì.</div>
+        `;
         return;
     }
 
-    const matches = orderHistory.filter(o => o.customerPhone && o.customerPhone.includes(phone));
-    resultBox.style.display = 'block';
-
-    if (matches.length === 0) {
-        resultBox.innerHTML = `
-            <div style="color:#ff3366;"><i class="fas fa-circle-exclamation"></i> Không tìm thấy đơn hàng nào với SĐT <b>${phone}</b>.</div>
-            <div style="font-size:0.75rem; color:#94a3b8; margin-top:4px;">Nếu vừa đặt hàng, vui lòng liên hệ hotline <b>0984 215 380</b> để được hỗ trợ kiểm tra tức thì.</div>
-        `;
-    } else {
-        resultBox.innerHTML = matches.map(o => `
-            <div style="border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:8px; margin-bottom:8px;">
-                <div style="display:flex; justify-content:space-between; font-weight:700; color:#fff;">
+    resultBox.innerHTML = matches.map(o => {
+        const statusText = o.status || 'Đang đóng gói & chuẩn bị vận chuyển';
+        const isDone = /hoàn tất|đã giao/i.test(statusText);
+        const isCancel = /hủy|hoàn trả/i.test(statusText);
+        const statusColor = isCancel ? '#dc2626' : (isDone ? '#16a34a' : '#ff5500');
+        const totalDisplay = typeof o.total === 'number' ? formatCurrency(o.total) : (o.total || '0₫');
+        return `
+            <div style="background:#faf9f5; border:1px solid rgba(24,24,22,0.12); border-radius:12px; padding:12px 14px; margin-bottom:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; font-weight:800; color:#181816; gap:8px;">
                     <span>Mã ĐH: #${o.orderId || 'TB-2026'}</span>
-                    <span class="text-cyan">${formatCurrency(o.total || 0)}</span>
+                    <span style="color:#ff5500; font-family:var(--font-mono);">${totalDisplay}</span>
                 </div>
-                <div style="font-size:0.78rem; color:#94a3b8; margin: 4px 0;">Người nhận: ${o.customerName} - ${o.customerAddress}</div>
-                <div style="font-size:0.75rem; color:var(--accent-green);"><i class="fas fa-truck-fast"></i> Trạng thái: <b>Đang đóng gói & chuẩn bị vận chuyển</b></div>
+                ${o.time ? `<div style="font-size:0.74rem; color:#66645e; margin-top:2px;">Thời gian: ${o.time}</div>` : ''}
+                ${o.details ? `<div style="font-size:0.8rem; color:#181816; margin:6px 0; white-space:pre-line;">${o.details}</div>` : ''}
+                <div style="font-size:0.78rem; color:#66645e; margin:4px 0;">Người nhận: <b>${o.customerName || 'Khách hàng'}</b>${o.customerAddress ? ` - ${o.customerAddress}` : ''}</div>
+                <div style="font-size:0.8rem; color:${statusColor}; font-weight:700; margin-top:4px;"><i class="fas fa-truck-fast"></i> Trạng thái: ${statusText}</div>
             </div>
-        `).join('');
-    }
+        `;
+    }).join('');
 };
 
 // ==========================================================================
@@ -1751,6 +1804,9 @@ window.updateUserAuthUI = () => {
         const cusEmail = document.getElementById('cusEmail');
         if (cusName && !cusName.value && currentUser.displayName) cusName.value = currentUser.displayName;
         if (cusEmail && !cusEmail.value && currentUser.email) cusEmail.value = currentUser.email;
+        if (typeof window.lookupOrder === 'function') {
+            window.lookupOrder(true);
+        }
     } else {
         label.textContent = 'Đăng nhập';
         avatarWrap.innerHTML = `<i class="far fa-user"></i>`;
