@@ -933,15 +933,19 @@ window.processSubmitOrder = async () => {
     const finalAmount = Math.max(0, subtotal - discount);
     const orderCode = `TB${Date.now().toString().slice(-6)}`;
 
+    const cartSnapshot = cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty }));
     const orderPayload = {
         orderId: orderCode,
         customerName: name,
+        phone: phone,
         customerPhone: phone,
         customerAddress: address,
         customerEmail: email,
-        customerNote: note,
+        customerNote: note || (selectedPayMethod === 'vietqr' ? 'Thanh toán VietQR' : 'Thanh toán COD'),
+        orderType: "direct",
         paymentMethod: selectedPayMethod,
-        items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty })),
+        cart: cartSnapshot,
+        items: cartSnapshot,
         subtotal: subtotal,
         discount: discount,
         total: finalAmount,
@@ -949,12 +953,21 @@ window.processSubmitOrder = async () => {
     };
 
     try {
-        // Send to Apps Script Webhook
-        await fetch(APPS_SCRIPT_URL, {
+        // Send to Apps Script Webhook (khớp doPost: data.cart, data.phone, data.orderType)
+        const resp = await fetch(APPS_SCRIPT_URL, {
             method: 'POST',
             body: JSON.stringify(orderPayload),
             headers: { "Content-Type": "text/plain;charset=utf-8" }
         });
+        try {
+            const respData = await resp.json();
+            if (respData && respData.error) {
+                window.showToast(respData.error, "warning");
+                return;
+            }
+        } catch (_) {
+            // Bỏ qua nếu response không phải JSON (CORS opaque)
+        }
 
         // Save order to history
         orderHistory.unshift(orderPayload);
