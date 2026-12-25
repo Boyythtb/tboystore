@@ -1101,3 +1101,15 @@ body::before {
     background: var(--studio-bg);
     border-radius: 10px;
 }
+
+/* Fix Orders Drawer & Wishlist Drawer active state */
+#ordersDrawerOverlay.active,
+.cart-drawer-overlay.active {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+#ordersDrawer.active,
+.cart-drawer.active {
+    transform: translateX(0) !important;
+}
