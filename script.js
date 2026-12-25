@@ -1089,9 +1089,10 @@ window.updateTrackingStepsUI = (statusText) => {
 
     let activeCount = 1;
     let isCancelled = false;
-    if (/hoàn tất|đã giao|thành công/.test(s)) activeCount = 4;
+    if (/giao thành công|hoàn tất|đã giao/.test(s)) activeCount = 4;
     else if (/đang giao|vận chuyển/.test(s)) activeCount = 3;
-    else if (/chờ xử lý|đóng gói/.test(s)) activeCount = 2;
+    else if (/kiểm tra|đóng gói|chờ xử lý/.test(s)) activeCount = 2;
+    else if (/tiếp nhận|chờ zalo/.test(s)) activeCount = 1;
     else if (/hủy|hoàn trả|nhập lại/.test(s)) {
         activeCount = 0;
         isCancelled = true;

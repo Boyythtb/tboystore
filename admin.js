@@ -13,7 +13,21 @@ const firebaseConfig = {
 
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwyWOgLAeFKpOtM5M63mmB1dSFOiWVHqEXY6p9tSn4SK_FHoWNZR556y5Q7jLKy6Yw/exec";
 const ADMIN_PIN = "tboy2026";
-const ORDER_STATUSES = ["Chờ Zalo", "Chờ Xử Lý", "Đang Giao", "Đã Giao", "Hoàn tất", "Hủy", "Hoàn trả", "Đã Hủy", "Đã Nhập Lại"];
+const ORDER_STATUSES = [
+    "Tiếp nhận đơn hàng",
+    "Kiểm tra & Đóng gói",
+    "Đang giao hàng",
+    "Giao thành công",
+    "Chờ Zalo",
+    "Chờ Xử Lý",
+    "Đang Giao",
+    "Đã Giao",
+    "Hoàn tất",
+    "Hủy",
+    "Hoàn trả",
+    "Đã Hủy",
+    "Đã Nhập Lại"
+];
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);

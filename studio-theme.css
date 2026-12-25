@@ -991,3 +991,14 @@ body::before {
     color: #ffffff !important;
     border-color: #dc2626 !important;
 }
+
+/* 13. COMPACT SCROLLABLE TRACKING RESULT BOX */
+.tracking-result-box {
+    max-height: 290px !important;
+    overflow-y: auto !important;
+    background: var(--studio-bg) !important;
+    border: 1px solid var(--studio-border-soft) !important;
+    border-radius: 14px !important;
+    padding: 12px !important;
+    margin-top: 14px !important;
+}
