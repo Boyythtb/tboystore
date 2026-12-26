@@ -401,6 +401,8 @@ function createSafeId(str) {
 // 3. CART SYSTEM & DRAWERS
 // ==========================================================================
 window.toggleCart = () => {
+    window.closeWishlistDrawer();
+    window.closeOrdersDrawer();
     document.body.classList.toggle('cart-active');
 };
 
@@ -774,23 +776,15 @@ function updateWishlistUI() {
 }
 
 window.openWishlistDrawer = () => {
-    const overlay = document.getElementById('wishlistOverlay');
-    const drawer = document.getElementById('wishlistDrawer');
-    if (overlay && drawer) {
-        overlay.style.opacity = '1';
-        overlay.style.visibility = 'visible';
-        drawer.style.transform = 'translateX(0)';
-    }
+    document.body.classList.remove('cart-active');
+    window.closeOrdersDrawer();
+    document.getElementById('wishlistOverlay')?.classList.add('active');
+    document.getElementById('wishlistDrawer')?.classList.add('active');
 };
 
 window.closeWishlistDrawer = () => {
-    const overlay = document.getElementById('wishlistOverlay');
-    const drawer = document.getElementById('wishlistDrawer');
-    if (overlay && drawer) {
-        overlay.style.opacity = '0';
-        overlay.style.visibility = 'hidden';
-        drawer.style.transform = 'translateX(100%)';
-    }
+    document.getElementById('wishlistOverlay')?.classList.remove('active');
+    document.getElementById('wishlistDrawer')?.classList.remove('active');
 };
 
 // Compare 2 Products
@@ -1070,6 +1064,8 @@ window.startCheckout = (type) => {
 // 7. ORDER TRACKING ENGINE
 // ==========================================================================
 window.openOrderTracking = () => {
+    document.body.classList.remove('cart-active');
+    window.closeWishlistDrawer();
     const overlay = document.getElementById('ordersDrawerOverlay');
     const drawer = document.getElementById('ordersDrawer');
     if (overlay) overlay.classList.add('active');

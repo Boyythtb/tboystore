@@ -1102,14 +1102,31 @@ body::before {
     border-radius: 10px;
 }
 
-/* Fix Orders Drawer & Wishlist Drawer active state */
-#ordersDrawerOverlay.active,
-.cart-drawer-overlay.active {
-    opacity: 1 !important;
-    visibility: visible !important;
+/* Fix Cart, Wishlist & Orders Drawers isolation (prevent overlap) */
+#cartOverlay,
+#wishlistOverlay,
+#ordersDrawerOverlay {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
 }
 
-#ordersDrawer.active,
-.cart-drawer.active {
+#cartDrawer,
+#wishlistDrawer,
+#ordersDrawer {
+    transform: translateX(105%) !important;
+}
+
+body.cart-active #cartOverlay,
+#wishlistOverlay.active,
+#ordersDrawerOverlay.active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+body.cart-active #cartDrawer,
+#wishlistDrawer.active,
+#ordersDrawer.active {
     transform: translateX(0) !important;
 }
